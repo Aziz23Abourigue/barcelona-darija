@@ -62,21 +62,21 @@ def read_feed(feed):
                 if link:
                     break
         summary = get_text(entry, {"description", "summary", "encoded", "content"})
-        date = get_text(entry, {"pubdate", "published", "updated", "date"})
-        "published_at": published_at,
-if not published_at:
-    continue
+                date = get_text(entry, {"pubdate", "published", "updated", "date"})
+        published_at = parse_date(date)
+        if not published_at:
+            continue
 
-published_dt = datetime.fromisoformat(published_at)
-if datetime.now(timezone.utc) - published_dt > timedelta(days=7):
-    continue
+        published_dt = datetime.fromisoformat(published_at)
+        if datetime.now(timezone.utc) - published_dt > timedelta(days=7):
+            continue
         haystack = (title + " " + summary).lower()
         if not title or not link or not any(k in haystack for k in KEYWORDS):
             continue
         uid = hashlib.sha256((feed["name"] + "|" + link).encode()).hexdigest()[:18]
         found.append({
             "id": uid, "title": title, "source": feed["name"], "url": link,
-            "published_at": parse_date(date), "summary_original": summary[:600],
+            "published_at": published_at, "summary_original": summary[:600],
             "status": "pending", "fetched_at": datetime.now(timezone.utc).isoformat()
         })
     return found
