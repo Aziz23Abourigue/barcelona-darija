@@ -3,61 +3,71 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AZ BARÇA | لوحة التحكم</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AZ BARÇA | Admin</title>
 <style>
-:root{--bg:#080b16;--card:#111827;--border:#263247;--blue:#0756a8;--red:#b80035;--gold:#e8bd62;--white:#f5f7fb;--muted:#9ca9bd}
+:root{--bg:#080b16;--card:#111827;--line:#29364c;--blue:#0756a8;--red:#b80035;--gold:#e8bd62;--white:#f5f7fb;--muted:#9ca9bd}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
-header{padding:22px 16px;background:linear-gradient(120deg,#071b42,#151020);border-bottom:2px solid var(--red)}
-h1{margin:0;font-size:25px;color:var(--gold)}
+header{padding:22px 16px;background:linear-gradient(120deg,#071b42,#241020);border-bottom:2px solid var(--red)}
+h1{margin:0;color:var(--gold);font-size:25px}
 header p{color:var(--muted);font-size:13px}
-main{max-width:850px;margin:auto;padding:16px}
-.stats{display:flex;gap:10px;margin-bottom:16px}
-.stat{flex:1;background:var(--card);padding:15px;border:1px solid var(--border);border-radius:13px}
+main{max-width:900px;margin:auto;padding:15px}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:9px;padding:11px;cursor:pointer;font-weight:bold}
+.refresh{background:var(--red);color:white;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:12px;color:var(--muted)}
 .stat strong{display:block;font-size:25px;color:var(--gold);margin-top:7px}
-.tools{background:var(--card);padding:13px;border:1px solid var(--border);border-radius:13px;margin-bottom:15px}
-input,textarea,select{width:100%;background:#080f1e;color:white;border:1px solid var(--border);border-radius:9px;padding:12px;font-size:14px;margin:6px 0;outline:none}
-input:focus,textarea:focus{border-color:var(--gold)}
-.filters{display:flex;gap:8px;margin-top:8px}
-button{border:0;border-radius:9px;padding:11px 13px;font-weight:bold;cursor:pointer;font-size:13px}
-.filters button{flex:1;background:#202d43;color:white}
-.filters button.active{background:var(--blue)}
-.news{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:14px}
+.tools{background:var(--card);padding:13px;border:1px solid var(--line);border-radius:13px;margin-bottom:15px}
+input,textarea,select{width:100%;background:#080f1e;color:white;border:1px solid var(--line);border-radius:9px;padding:12px;margin:5px 0;outline:none}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.filters select{margin:0}
+.status{background:#17243a;border-radius:9px;padding:12px;margin-bottom:14px;color:var(--muted);font-size:13px}
+.news{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:13px}
 .news h3{font-size:17px;line-height:1.6;margin:0 0 8px}
-.meta{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:10px}
-.original{color:#d8e4f8;font-size:13px;line-height:1.7;margin-bottom:12px}
-label{font-size:12px;color:var(--gold);display:block;margin-top:10px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
-.actions button{background:#24334c;color:white}
+.meta{font-size:12px;color:var(--muted);line-height:1.9}
+.summary{font-size:13px;line-height:1.8;color:#d8e4f8;margin:10px 0}
+label{display:block;color:var(--gold);font-size:12px;margin-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.actions button{background:#24334c;color:white;font-size:12px}
 .actions .primary{background:var(--blue)}
 .actions .source{background:#343044}
-.status{padding:12px;background:#17243a;border-radius:9px;color:var(--muted);font-size:13px;margin-bottom:14px}
 .empty{text-align:center;padding:35px;color:var(--muted)}
-.refresh{background:var(--red);color:white;margin-top:10px}
-small{color:var(--muted)}
-@media(max-width:430px){main{padding:11px}.news{padding:12px}.actions button{font-size:12px;padding:11px 5px}}
+@media(max-width:430px){main{padding:10px}.news{padding:12px}.stat{padding:10px}.stat strong{font-size:22px}}
 </style>
 </head>
 <body>
 <header>
 <h1>AZ BARÇA</h1>
-<p>لوحة إدارة الأخبار والمراجعة</p>
-<button class="refresh" onclick="loadNews()">⟳ تحديث الأخبار</button>
+<p>منصة إدارة ومراجعة أخبار برشلونة</p>
+<button class="refresh" onclick="loadNews()">⟳ تحديث البيانات</button>
 </header>
+
 <main>
 <div class="stats">
-<div class="stat">الأخبار المعلقة<strong id="count">0</strong></div>
-<div class="stat">النتائج المعروضة<strong id="shown">0</strong></div>
+<div class="stat">معلقة<strong id="pendingCount">0</strong></div>
+<div class="stat">منشورة<strong id="publishedCount">0</strong></div>
+<div class="stat">مرفوضة<strong id="rejectedCount">0</strong></div>
 </div>
 
-<div class="status" id="status">جاري تحميل الأخبار...</div>
+<div class="status" id="status">جاري تحميل البيانات...</div>
 
 <div class="tools">
 <input id="search" placeholder="🔎 ابحث عن خبر أو مصدر..." oninput="renderNews()">
 <div class="filters">
-<button class="active" onclick="setFilter('all',this)">الكل</button>
-<button onclick="setFilter('pending',this)">معلقة</button>
+<select id="categoryFilter" onchange="renderNews()">
+<option value="">جميع التصنيفات</option>
+<option>أخبار</option>
+<option>انتقالات</option>
+<option>تصريحات</option>
+<option>إصابات</option>
+<option>تحليل</option>
+</select>
+<select id="sortOrder" onchange="renderNews()">
+<option value="new">الأحدث أولاً</option>
+<option value="old">الأقدم أولاً</option>
+</select>
 </div>
 </div>
 
@@ -65,74 +75,106 @@ small{color:var(--muted)}
 </main>
 
 <script>
-const DATA_URL='https://raw.githubusercontent.com/aziz23abourigue/barcelona-darija/main/data/pending-news.json';
+const BASE='https://raw.githubusercontent.com/aziz23abourigue/barcelona-darija/main/';
+const PENDING_URL=BASE+'data/pending-news.json';
+const ARTICLES_URL=BASE+'data/articles.json';
 const WORKFLOW_URL='https://github.com/aziz23abourigue/barcelona-darija/actions/workflows/review-news.yml';
 
-let allNews=[];
-let filter='all';
+let pendingNews=[];
+let publishedNews=[];
+let rejectedNews=[];
 
 function safe(v){
 return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function setFilter(value,btn){
-filter=value;
-document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-renderNews();
+function getArray(data){
+if(Array.isArray(data))return data;
+if(data&&Array.isArray(data.news))return data.news;
+if(data&&Array.isArray(data.items))return data.items;
+if(data&&Array.isArray(data.articles))return data.articles;
+return [];
+}
+
+async function fetchJSON(url){
+const r=await fetch(url+'?t='+Date.now());
+if(!r.ok)throw new Error('HTTP '+r.status);
+return await r.json();
 }
 
 async function loadNews(){
-document.getElementById('status').textContent='جاري جلب الأخبار...';
+const status=document.getElementById('status');
+status.textContent='جاري تحميل الأخبار...';
 try{
-const response=await fetch(DATA_URL+'?t='+Date.now());
-if(!response.ok)throw new Error('تعذر الوصول إلى ملف الأخبار');
-const data=await response.json();
-allNews=Array.isArray(data)?data:(data.news||data.items||[]);
-document.getElementById('count').textContent=allNews.filter(n=>(n.status||'pending')==='pending').length;
-document.getElementById('status').textContent='تم تحميل الأخبار بنجاح';
+const results=await Promise.allSettled([
+fetchJSON(PENDING_URL),
+fetchJSON(ARTICLES_URL)
+]);
+
+if(results[0].status!=='fulfilled')throw new Error('تعذر تحميل الأخبار المعلقة');
+
+const allPending=getArray(results[0].value);
+const articles=results[1].status==='fulfilled'?getArray(results[1].value):[];
+
+pendingNews=allPending.filter(n=>(n.status||'pending')==='pending');
+rejectedNews=allPending.filter(n=>n.status==='rejected');
+publishedNews=articles;
+
+document.getElementById('pendingCount').textContent=pendingNews.length;
+document.getElementById('publishedCount').textContent=publishedNews.length;
+document.getElementById('rejectedCount').textContent=rejectedNews.length;
+
+status.textContent=results[1].status==='fulfilled'
+?'تم تحميل البيانات بنجاح'
+:'تم تحميل المعلقة، وتعذر تحميل إحصائية المنشورة';
+
 renderNews();
 }catch(e){
-document.getElementById('status').textContent='وقع خطأ: '+e.message;
+status.textContent='خطأ في تحميل البيانات: '+e.message;
 }
 }
 
 function renderNews(){
 const query=document.getElementById('search').value.toLowerCase().trim();
-const list=allNews.filter(n=>{
-const pending=(n.status||'pending')==='pending';
+const category=document.getElementById('categoryFilter').value;
+const sort=document.getElementById('sortOrder').value;
+
+let list=pendingNews.filter(n=>{
 const text=[n.title,n.summary,n.source,n.source_name,n.id].join(' ').toLowerCase();
-return (filter==='all'||pending)&&text.includes(query);
+const cat=n.category||'';
+return text.includes(query)&&(!category||cat===category);
 });
-document.getElementById('shown').textContent=list.length;
-const container=document.getElementById('newsList');
 
-if(!list.length){
-container.innerHTML='<div class="empty">لا توجد أخبار مطابقة للبحث.</div>';
-return;
-}
+list.sort((a,b)=>{
+const da=new Date(a.published_at||a.date||0).getTime();
+const db=new Date(b.published_at||b.date||0).getTime();
+return sort==='new'?db-da:da-db;
+});
 
-container.innerHTML=list.map((n,i)=>{
+document.getElementById('newsList').innerHTML=list.length?list.map((n,i)=>{
 const id=n.id||n.news_id||'';
 const url=n.url||n.link||n.source_url||'#';
+const date=n.published_at||n.date||'غير محدد';
 return `
 <article class="news">
 <h3>${safe(n.title||'بدون عنوان')}</h3>
-<div class="meta">المصدر: ${safe(n.source_name||n.source||'غير معروف')}<br>
-التاريخ: ${safe(n.published_at||n.date||'غير محدد')}<br>
-الحالة: ${safe(n.status||'pending')}<br>
-ID: ${safe(id)}</div>
-<div class="original">${safe(n.summary||'لا يوجد ملخص')}</div>
+<div class="meta">
+المصدر: ${safe(n.source_name||n.source||'غير معروف')}<br>
+التاريخ: ${safe(date)}<br>
+التصنيف: ${safe(n.category||'غير محدد')}<br>
+ID: ${safe(id)}
+</div>
+<div class="summary">${safe(n.summary||'لا يوجد ملخص')}</div>
 
-<label>عنوان الخبر بالدارجة</label>
-<input id="title-${i}" value="${safe(n.title||'')}" placeholder="اكتب عنواناً جديداً">
+<label>عنوان الخبر</label>
+<input id="title-${i}" value="${safe(n.title||'')}" placeholder="عنوان الخبر بالدارجة">
 
 <label>ملخص الخبر</label>
 <textarea id="summary-${i}" rows="4">${safe(n.summary||'')}</textarea>
 
 <label>التصنيف</label>
 <select id="category-${i}">
-${['أخبار','انتقالات','تصريحات','إصابات','تحليل'].map(c=>`<option>${c}</option>`).join('')}
+${['أخبار','انتقالات','تصريحات','إصابات','تحليل'].map(c=>`<option ${n.category===c?'selected':''}>${c}</option>`).join('')}
 </select>
 
 <div class="actions">
@@ -142,26 +184,45 @@ ${['أخبار','انتقالات','تصريحات','إصابات','تحليل']
 <button class="source" onclick="window.open('${safe(url)}','_blank')">المصدر الأصلي ↗</button>
 </div>
 </article>`;
-}).join('');
+}).join(''):'<div class="empty">لا توجد أخبار مطابقة.</div>';
 }
 
-async function copyText(text){
+async function copyText(value){
 try{
-await navigator.clipboard.writeText(text);
+await navigator.clipboard.writeText(value);
 alert('تم النسخ بنجاح');
-}catch(e){alert('تعذر النسخ. حاول تحديد النص يدوياً.');}
+}catch(e){
+alert('تعذر النسخ. حاول مرة أخرى.');
+}
 }
 
 async function copyPublish(i){
-const n=allNews.filter(x=>(filter==='all'||(x.status||'pending')==='pending')&&[x.title,x.summary,x.source,x.source_name,x.id].join(' ').toLowerCase().includes(document.getElementById('search').value.toLowerCase().trim()))[i];
-if(!n)return;
-const id=n.id||n.news_id||'';
-const index=Array.from(document.querySelectorAll('.news')).indexOf(document.querySelectorAll('.news')[i]);
+const list=Array.from(document.querySelectorAll('.news'));
+const card=list[i];
+if(!card)return;
+const id=pendingNewsFiltered()[i]?.id||pendingNewsFiltered()[i]?.news_id||'';
 const title=document.getElementById('title-'+i).value;
 const summary=document.getElementById('summary-'+i).value;
 const category=document.getElementById('category-'+i).value;
+
 const text=`news_id: ${id}\ndecision: publish\narticle_title: ${title}\narticle_summary: ${summary}\narticle_category: ${category}`;
 await copyText(text);
+}
+
+function pendingNewsFiltered(){
+const query=document.getElementById('search').value.toLowerCase().trim();
+const category=document.getElementById('categoryFilter').value;
+const sort=document.getElementById('sortOrder').value;
+let list=pendingNews.filter(n=>{
+const text=[n.title,n.summary,n.source,n.source_name,n.id].join(' ').toLowerCase();
+return text.includes(query)&&(!category||(n.category||'')===category);
+});
+list.sort((a,b)=>{
+const da=new Date(a.published_at||a.date||0).getTime();
+const db=new Date(b.published_at||b.date||0).getTime();
+return sort==='new'?db-da:da-db;
+});
+return list;
 }
 
 loadNews();
