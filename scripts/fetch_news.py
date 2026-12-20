@@ -3,7 +3,7 @@
 No full article text is copied; only title, source, date, link and short feed summary.
 """
 import json, os, re, hashlib
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
@@ -28,14 +28,14 @@ def clean(s):
 
 def parse_date(value):
     if not value:
-        return datetime.now(timezone.utc).isoformat()
+        return None
     try:
         dt = parsedate_to_datetime(value)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc).isoformat()
     except Exception:
-        return datetime.now(timezone.utc).isoformat()
+        return None
 
 def local_name(tag):
     return tag.rsplit("}", 1)[-1].lower()
@@ -63,6 +63,13 @@ def read_feed(feed):
                     break
         summary = get_text(entry, {"description", "summary", "encoded", "content"})
         date = get_text(entry, {"pubdate", "published", "updated", "date"})
+        "published_at": published_at,
+if not published_at:
+    continue
+
+published_dt = datetime.fromisoformat(published_at)
+if datetime.now(timezone.utc) - published_dt > timedelta(days=7):
+    continue
         haystack = (title + " " + summary).lower()
         if not title or not link or not any(k in haystack for k in KEYWORDS):
             continue
