@@ -1,6 +1,4 @@
-
 import json
-import re
 import sys
 from pathlib import Path
 from datetime import datetime, timezone
@@ -59,7 +57,6 @@ def main():
         "category": category,
         "published_at": datetime.now(timezone.utc).date().isoformat(),
         "source_url": item.get("url", ""),
-        "slug": re.sub(r"[^a-z0-9-]+", "-", news_id.lower()).strip("-")
     }
 
     if not any(x.get("source_url") == article["source_url"] for x in articles):
