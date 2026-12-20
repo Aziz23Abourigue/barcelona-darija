@@ -1,0 +1,75 @@
+name: Edit Published Article
+
+on:
+  workflow_dispatch:
+    inputs:
+      article_id:
+        description: "Article ID"
+        required: true
+        type: string
+      article_title:
+        description: "New title"
+        required: true
+        type: string
+      article_summary:
+        description: "New summary"
+        required: true
+        type: string
+      article_category:
+        description: "Category"
+        required: true
+        type: choice
+        options:
+          - أخبار
+          - انتقالات
+          - مباريات
+          - تصريحات
+          - تحليلات
+
+permissions:
+  contents: write
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update article
+        env:
+          ARTICLE_ID: ${{ inputs.article_id }}
+          ARTICLE_TITLE: ${{ inputs.article_title }}
+          ARTICLE_SUMMARY: ${{ inputs.article_summary }}
+          ARTICLE_CATEGORY: ${{ inputs.article_category }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          path = Path("data/articles.json")
+          articles = json.loads(path.read_text(encoding="utf-8"))
+
+          for article in articles:
+              if str(article.get("id")) == os.environ["ARTICLE_ID"]:
+                  article["title"] = os.environ["ARTICLE_TITLE"]
+                  article["summary"] = os.environ["ARTICLE_SUMMARY"]
+                  article["category"] = os.environ["ARTICLE_CATEGORY"]
+                  break
+          else:
+              raise SystemExit("Article ID not found")
+
+          path.write_text(
+              json.dumps(articles, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json
+          git commit -m "Edit published article" || exit 0
+          git push
