@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برشلونة بالدارجة</title>
+  <style>
+    :root { --blue: #004D98; --red: #A50044; --gold: #EDBB00; --bg: #F5F5F5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: #222; }
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue) 55%, var(--red) 100%);
+      color: #fff; text-align: center; padding: 80px 20px; border-bottom: 4px solid var(--gold);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; margin: 0; text-shadow: 0 4px 12px rgba(0,0,0,.5); }
+    .hero p { margin-top: 16px; opacity: .9; font-size: 1.1rem; }
+    section { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h2 { color: var(--blue); border-right: 5px solid var(--red); padding-right: 12px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.08); border-top: 4px solid var(--red); }
+    .card h3 { margin: 0 0 8px; color: var(--blue); }
+    .card a { color: var(--red); font-weight: bold; text-decoration: none; }
+    footer { background: var(--blue); color: #fff; text-align: center; padding: 24px; margin-top: 60px; }
+    footer a { color: var(--gold); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>برشلونة بالدارجة</h1>
+    <p>كل ما يخص البلاوغرانا بالدارجة المغربية</p>
+  </header>
+
+  <section>
+    <h2>من أنا</h2>
+    <p>أنا [عزيز]، محلل رياضي كنهدر على برشلونة بالدارجة. كنحللو المباريات والتكتيك والانتقالات بطريقة بسيطة وقريبة منكم.</p>
+  </section>
+
+  <section>
+    <h2>آخر التحليلات</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>تحليل مباراة</h3>
+        <p>شنو وقع فالمباراة وعلاش؟</p>
+        <a href="#">شوف الفيديو</a>
+      </div>
+      <div class="card">
+        <h3>التكتيك</h3>
+        <p>كيفاش كيلعب الفريق وشنو الجديد.</p>
+        <a href="#">اقرا المقال</a>
+      </div>
+      <div class="card">
+        <h3>الانتقالات</h3>
+        <p>شنو الأسماء اللي كتهضر عليها الجماهير.</p>
+        <a href="#">تابع</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>تواصل معايا</h2>
+    <p>تابعني على تيك توك ويوتيوب، ولا كتب ليا فالإيميل.</p>
+  </section>
+
+  <footer>
+    <a href="https://www.tiktok.com/">تيك توك</a>
+    <a href="https://www.youtube.com/">يوتيوب</a>
+    <a href="mailto:you@example.com">إيميل</a>
+  </footer>
+
+</body>
+</html>
