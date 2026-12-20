@@ -145,6 +145,14 @@ footer p,footer a{color:#8995a9;font-size:12px}
     </div>
   </section>
 </main>
+
+  <section class="section wrap" id="published">
+    <div class="section-head"><div><div class="kicker">EDITOR'S PICKS</div><h2>آخر المقالات المنشورة</h2><p class="sub">مقالات عزيز والأخبار اللي تمت الموافقة عليها.</p></div></div>
+    <div class="cards" id="publishedArticles">
+      <p class="sub">مازال ما تنشروش مقالات جديدة. قريباً غادي تلقاو هنا المحتوى ديال برشلونة بالدارجة.</p>
+    </div>
+  </section>
+
 <footer id="contact">
   <div class="wrap">
     <div class="footer-row">
@@ -160,6 +168,29 @@ const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('na
 menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
+
+async function loadPublishedArticles(){
+  const host=document.getElementById('publishedArticles');
+  if(!host)return;
+  try{
+    const response=await fetch('./data/articles.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('articles unavailable');
+    const data=await response.json();
+    const articles=Array.isArray(data)?data:(data.articles||[]);
+    if(!articles.length)return;
+    host.innerHTML=articles.slice(0,9).map(article=>{
+      const title=String(article.title||'مقال جديد').replace(/[<>&"]/g,'');
+      const summary=String(article.summary||'').replace(/[<>&"]/g,'');
+      const category=String(article.category||'برشلونة').replace(/[<>&"]/g,'');
+      const date=String(article.published_at||'');
+      const slug=String(article.slug||'');
+      const href=slug ? './articles/'+encodeURIComponent(slug)+'.html' : (article.source_url||'#');
+      return `<article class="card"><div class="thumb"></div><div class="card-body"><span class="tag">${category}</span><h3>${title}</h3><p>${summary}</p><div class="meta">${date}</div><a class="text-link" href="${href}" target="_blank" rel="noopener">اقرأ المقال ←</a></div></article>`;
+    }).join('');
+  }catch(e){console.warn('Could not load published articles',e);}
+}
+loadPublishedArticles();
+
 </script>
 </body>
 </html>
