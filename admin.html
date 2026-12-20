@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barça Admin | لوحة التحكم</title>
+<style>
+:root {
+  --bg:#090b12;
+  --card:#141927;
+  --blue:#0756a5;
+  --red:#a50035;
+  --gold:#e7bd62;
+  --text:#f5f6fa;
+  --muted:#929bad;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;padding:20px;
+}
+header{
+  max-width:900px;margin:15px auto 30px;
+  border-bottom:1px solid #293248;padding-bottom:20px;
+}
+.logo{color:var(--gold);font-size:13px;letter-spacing:3px}
+h1{font-size:27px;margin:12px 0}
+p{color:var(--muted);line-height:1.8}
+main{max-width:900px;margin:auto}
+.panel{
+  background:var(--card);border:1px solid #293248;
+  border-radius:15px;padding:20px;margin-bottom:18px;
+}
+button{
+  border:0;border-radius:9px;padding:12px 17px;
+  color:white;font-weight:bold;cursor:pointer;
+}
+.primary{background:var(--blue)}
+.secondary{background:#30394c}
+.reject{background:#8d173b}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+input{
+  width:100%;padding:13px;border-radius:9px;
+  border:1px solid #30394c;background:#090e19;
+  color:white;margin:8px 0 15px;
+}
+.news-title{font-size:18px;font-weight:bold;line-height:1.7}
+.meta{font-size:12px;color:var(--gold);margin-top:8px}
+.id{direction:ltr;text-align:left;overflow-wrap:anywhere;
+color:#9dbce8;font-size:12px;margin-top:12px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:#667085;font-size:12px;margin:35px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">FC BARCELONA • MEDIA CENTER</div>
+<h1>لوحة مراجعة الأخبار</h1>
+<p>راجع أخبار برشلونة، اختار الأخبار المناسبة، ثم وافق على نشرها.</p>
+</header>
+
+<main>
+<section class="panel">
+<h3>مصدر الأخبار</h3>
+<p>هاد اللوحة كتقرأ الأخبار المعلقة من مستودع GitHub.</p>
+<button class="primary" onclick="loadNews()">تحديث الأخبار</button>
+<span id="status"></span>
+</section>
+
+<section class="panel">
+<h3>الأخبار المعلقة</h3>
+<div id="newsList" class="empty">اضغط على تحديث الأخبار لعرض القائمة.</div>
+</section>
+</main>
+
+<footer>BARÇA DARIJA • ADMIN PANEL</footer>
+
+<script>
+const DATA_URL =
+"https://raw.githubusercontent.com/aziz23abourigue/barcelona-darija/main/data/pending-news.json";
+
+const REVIEW_URL =
+"https://github.com/aziz23abourigue/barcelona-darija/actions/workflows/review-news.yml";
+
+async function loadNews(){
+ const list=document.getElementById("newsList");
+ const status=document.getElementById("status");
+ list.innerHTML="جاري تحميل الأخبار...";
+ status.textContent="";
+
+ try{
+  const response=await fetch(DATA_URL+"?t="+Date.now());
+  if(!response.ok) throw new Error("تعذر تحميل الأخبار");
+
+  const news=await response.json();
+  const pending=news.filter(x=>x.status==="pending");
+
+  if(!pending.length){
+   list.innerHTML='<div class="empty">لا توجد أخبار معلقة حالياً.</div>';
+   return;
+  }
+
+  list.innerHTML="";
+
+  pending.forEach(item=>{
+   const card=document.createElement("article");
+   card.className="panel";
+
+   const title=document.createElement("div");
+   title.className="news-title";
+   title.textContent=item.title||"بدون عنوان";
+
+   const meta=document.createElement("div");
+   meta.className="meta";
+   meta.textContent=(item.source||"مصدر غير معروف")+" • "+(item.published_at||"");
+
+   const summary=document.createElement("p");
+   summary.textContent=item.summary_original||"لا يوجد ملخص.";
+
+   const id=document.createElement("div");
+   id.className="id";
+   id.textContent="ID: "+(item.id||"");
+
+   const actions=document.createElement("div");
+   actions.className="actions";
+
+   const copy=document.createElement("button");
+   copy.className="secondary";
+   copy.textContent="نسخ ID";
+   copy.onclick=()=>navigator.clipboard.writeText(item.id||"");
+
+   const review=document.createElement("button");
+   review.className="primary";
+   review.textContent="مراجعة الخبر";
+   review.onclick=()=>window.open(REVIEW_URL,"_blank");
+
+   const source=document.createElement("button");
+   source.className="secondary";
+   source.textContent="المصدر الأصلي";
+   source.onclick=()=>window.open(item.url,"_blank");
+
+   actions.append(copy,review,source);
+   card.append(title,meta,summary,id,actions);
+   list.append(card);
+  });
+
+  status.textContent=" • تم تحميل "+pending.length+" خبر";
+ }catch(error){
+  list.innerHTML='<div class="empty">وقع مشكل في تحميل الأخبار. حاول مرة أخرى.</div>';
+  status.textContent=error.message;
+ }
+}
+</script>
+</body>
+</html>
