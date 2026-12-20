@@ -1,78 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>برشلونة بالدارجة</title>
-  <style>
-    :root { --blue: #004D98; --red: #A50044; --gold: #EDBB00; --bg: #F5F5F5; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: var(--bg); color: #222; }
-    .hero {
-      background: linear-gradient(135deg, var(--blue) 0%, var(--blue) 55%, var(--red) 100%);
-      color: #fff; text-align: center; padding: 80px 20px; border-bottom: 4px solid var(--gold);
-    }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 900; margin: 0; text-shadow: 0 4px 12px rgba(0,0,0,.5); }
-    .hero p { margin-top: 16px; opacity: .9; font-size: 1.1rem; }
-    section { max-width: 900px; margin: 40px auto; padding: 0 20px; }
-    h2 { color: var(--blue); border-right: 5px solid var(--red); padding-right: 12px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.08); border-top: 4px solid var(--red); }
-    .card h3 { margin: 0 0 8px; color: var(--blue); }
-    .card a { color: var(--red); font-weight: bold; text-decoration: none; }
-    footer { background: var(--blue); color: #fff; text-align: center; padding: 24px; margin-top: 60px; }
-    footer a { color: var(--gold); text-decoration: none; margin: 0 8px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="برشلونة بالدارجة المغربية: أخبار، تحليلات تكتيكية، انتقالات وتاريخ البلوغرانا.">
+<meta property="og:title" content="برشلونة بالدارجة | Barça Darija">
+<meta property="og:description" content="البارصا بعين مغربية. أخبار وتحليلات بالدارجة المغربية.">
+<title>برشلونة بالدارجة | Barça Darija</title>
+<style>
+:root{--bg:#080b16;--panel:#101729;--panel2:#141e33;--blue:#0756a8;--red:#a90836;--gold:#e7bd67;--text:#f5f7fb;--muted:#a9b4c7;--line:#26324a;--radius:19px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#142c50 0,transparent 38%),radial-gradient(ellipse at 0% 35%,#2b0d27 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
+.topline{height:4px;background:linear-gradient(90deg,var(--red),#e5b64f,var(--blue))}
+header{position:sticky;top:0;z-index:20;background:#080b16eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.2px}
+.crest{width:42px;height:46px;display:grid;place-items:center;clip-path:polygon(8% 0,92% 0,88% 72%,50% 100%,12% 72%);background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50%);font-size:12px;font-weight:1000;color:white;text-shadow:0 2px 5px #000}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;font-weight:700}
+.links{display:flex;align-items:center;gap:25px;color:#cbd4e4;font-size:14px;font-weight:700}
+.links a:hover,.links a.active{color:var(--gold)}
+.menu{display:none;background:var(--panel);border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
+.hero{padding:58px 0 34px}
+.hero-box{position:relative;overflow:hidden;min-height:420px;border:1px solid #ffffff1a;border-radius:28px;background:linear-gradient(100deg,#080b16 0%,#0b1830 48%,#142c50 100%);display:flex;align-items:center;padding:clamp(26px,5vw,62px);box-shadow:0 24px 80px #0006}
+.hero-box:before{content:"FCB";position:absolute;left:-15px;bottom:-110px;font-size:clamp(180px,30vw,390px);font-weight:1000;letter-spacing:-20px;color:#ffffff08;direction:ltr;line-height:1}
+.hero-box:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,#080b1666),repeating-linear-gradient(120deg,transparent 0 45px,#ffffff05 46px 47px);pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--gold)}
+h1{font-size:clamp(36px,6vw,66px);line-height:1.16;margin:17px 0 14px;font-weight:1000;letter-spacing:-1.7px}
+h1 span{background:linear-gradient(90deg,#f5d58e,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;color:#c4cee0;max-width:560px;margin:0 0 25px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;font-weight:900;font-size:14px;border:1px solid #ffffff20;transition:.2s}
+.btn.primary{background:linear-gradient(110deg,var(--red),#d21b4a);box-shadow:0 9px 25px #a9083640}
+.btn.secondary{background:#ffffff0b}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.hero-note{position:absolute;left:38px;bottom:28px;z-index:1;color:#ffffff77;font-size:11px;letter-spacing:2px;direction:ltr}
+.ticker{border:1px solid var(--line);background:#0e1525;border-radius:13px;display:flex;align-items:center;overflow:hidden;margin:0 0 48px}
+.ticker strong{background:var(--red);padding:11px 16px;font-size:12px;white-space:nowrap}
+.ticker span{padding:9px 16px;color:#d7deeb;font-size:13px}
+.section{padding:22px 0 42px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.kicker{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px}
+h2{font-size:clamp(24px,3vw,34px);margin:3px 0 0;line-height:1.3}
+.sub{color:var(--muted);font-size:13px;margin:5px 0 0}
+.text-link{color:var(--gold);font-size:13px;font-weight:900;white-space:nowrap}
+.feature-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:17px}
+.feature{min-height:310px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(140deg,#183d68,#101729 65%);display:flex;align-items:end;padding:25px}
+.feature:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060913 0%,#060913aa 42%,transparent 100%),radial-gradient(circle at 72% 28%,#d71b4b55,transparent 30%)}
+.feature.secondary-feature{background:linear-gradient(135deg,#4a1230,#17233e 75%)}
+.feature-content{position:relative;z-index:1}
+.tag{display:inline-block;background:#ffffff16;border:1px solid #ffffff2b;color:#f6d99d;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:900}
+.feature h3{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:12px 0 8px}
+.feature p{color:#c0cad9;font-size:13px;margin:0;max-width:550px}
+.meta{color:#8794aa;font-size:11px;margin-top:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#121c30,#0d1423);transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#536b91}
+.thumb{height:150px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3970,#8e123c)}
+.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffffff30,transparent 28%),linear-gradient(130deg,transparent 30%,#ffffff12 31% 32%,transparent 33%),repeating-linear-gradient(90deg,transparent 0 40px,#ffffff0a 41px 42px)}
+.thumb:after{position:absolute;inset:auto 14px 8px auto;font-size:48px;font-weight:1000;color:#ffffff24;direction:ltr}
+.thumb.tactics{background:linear-gradient(135deg,#075b50,#12243b)}.thumb.tactics:after{content:"4-3-3"}
+.thumb.transfer{background:linear-gradient(135deg,#5b1739,#17223e)}.thumb.transfer:after{content:"↔"}
+.thumb.history{background:linear-gradient(135deg,#6b4a19,#1d2434)}.thumb.history:after{content:"1899"}
+.card-body{padding:17px}.card h3{font-size:17px;line-height:1.5;margin:9px 0 7px}.card p{color:var(--muted);font-size:12px;margin:0}.card .meta{margin-top:12px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{padding:20px;border:1px solid var(--line);border-radius:16px;background:#101729;min-height:140px;transition:.2s}
+.category:hover{background:#17243b;border-color:#52688d;transform:translateY(-3px)}
+.cat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--red));font-size:18px;margin-bottom:12px}
+.category b{display:block;font-size:15px}.category small{color:var(--muted);font-size:11px}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#101729,#101729cc)}
+.about-mark{min-height:190px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle,#244c78,#11182a 65%);font-size:clamp(45px,8vw,80px);font-weight:1000;letter-spacing:-5px;direction:ltr;text-shadow:0 8px 35px #000}
+.about p{color:#b7c2d4;font-size:14px}
+footer{margin-top:40px;border-top:1px solid var(--line);background:#070a12;padding:30px 0 22px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+footer p,footer a{color:#8995a9;font-size:12px}
+.socials{display:flex;gap:15px}
+.disclaimer{font-size:10px;color:#667187;margin-top:22px}
+@media(max-width:760px){.nav{height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;right:0;left:0;padding:16px 22px 20px;background:#080b16;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}.links.open{display:flex}.hero{padding-top:28px}.hero-box{min-height:390px}.hero-note{display:none}.feature-grid{grid-template-columns:1fr}.feature{min-height:270px}.cards{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.about-mark{min-height:130px}}
+@media(max-width:460px){.wrap{width:min(var(--max),calc(100% - 24px))}.cards{grid-template-columns:1fr}.thumb{height:175px}.hero-box{padding:25px 20px;min-height:410px}.hero p{font-size:15px}.ticker span{font-size:11px}.section{padding-bottom:30px}.category{padding:15px;min-height:130px}}
+</style>
 </head>
 <body>
-
-  <header class="hero">
-    <h1>برشلونة بالدارجة</h1>
-    <p>كل ما يخص البلاوغرانا بالدارجة المغربية</p>
-  </header>
-
-  <section>
-    <h2>من أنا</h2>
-    <p>أنا [عزيز]، محلل رياضي كنهدر على برشلونة بالدارجة. كنحللو المباريات والتكتيك والانتقالات بطريقة بسيطة وقريبة منكم.</p>
-  </section>
-
-  <section>
-    <h2>آخر التحليلات</h2>
-      <div class="cards">
-    <div class="card">
-      <h3>برشلونة 3-0 ريال سوسيداد</h3>
-      <p><strong>السبت 19 ديسمبر 2026 - ليغا، الجولة 17 - Spotify Camp Nou</strong></p>
-      <p>برشلونة ختم عام 2026 بفوز مريح، ورفد سلسلة من <strong>12 انتصار متتالي</strong> فكل المسابقات، وهو رقم قياسي جديد لهانسي فليك مع النادي.</p>
-      <ul>
-        <li><strong>حسم مبكر:</strong> رافينيا سجل هدفين فالدقيقة 1 و5، وهاد البداية قلبت المباراة من أول دقائق.</li>
-        <li><strong>طرد:</strong> جيرار مارتين تطرد فالدقيقة 39، ومع ذلك برشلونة كمل المباراة بعشرة وما خسرش.</li>
-        <li><strong>الهدف الثالث:</strong> جواو كانسيلو سجل فالدقيقة 51.</li>
-      </ul>
-      <a href="#">شوف التحليل الكامل</a>
-    </div>
-    <div class="card">
-      <h3>التكتيك</h3>
-      <p>كيفاش كيلعب الفريق وشنو الجديد.</p>
-      <a href="#">اقرا المقال</a>
-    </div>
-    <div class="card">
-      <h3>الانتقالات</h3>
-      <p>شنو الأسماء اللي كتهضر عليها الجماهير.</p>
-      <a href="#">تابع</a>
-    </div>
+<div class="topline"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="برشلونة بالدارجة">
+      <span class="crest">BD</span>
+      <span>برشلونة بالدارجة<small>BARÇA · DARija</small></span>
+    </a>
+    <button class="menu" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks">
+      <a class="active" href="#home">الرئيسية</a><a href="#latest">آخر المقالات</a><a href="#sections">الأقسام</a><a href="#about">من أنا</a><a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+<main id="home">
+  <section class="hero wrap">
+    <div class="hero-box">
+      <div class="hero-copy">
+        <div class="eyebrow">البارصا بعين مغربية</div>
+        <h1>كل حكاية عندها<br><span>ألوان البلوغرانا</span></h1>
+        <p>الأخبار، التحليل والتكتيك ديال برشلونة… بالدارجة المغربية وبأسلوب قريب من المشجع المغربي.</p>
+        <div class="actions"><a class="btn primary" href="#latest">اكتشف آخر المقالات ←</a><a class="btn secondary" href="#about">تعرف على المشروع</a></div>
       </div>
+      <div class="hero-note">MÉS QUE UN CLUB · MORE THAN A CLUB</div>
+    </div>
   </section>
 
-  <section>
-    <h2>تواصل معايا</h2>
-    <p>تابعني على تيك توك ويوتيوب، ولا كتب ليا فالإيميل.</p>
+  <div class="wrap ticker"><strong>BARÇA NEWS</strong><span>منصة مستقلة لمحبي برشلونة — محتوى بالدارجة المغربية، وتحليل بعيد على التهويل.</span></div>
+
+  <section class="section wrap" id="latest">
+    <div class="section-head"><div><div class="kicker">THE LATEST</div><h2>واجهة الأخبار والتحليلات</h2><p class="sub">أهم المواضيع اللي غادي تلقاها فبرشلونة بالدارجة.</p></div><a class="text-link" href="#sections">جميع الأقسام ←</a></div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-content"><span class="tag">تحليل المباريات</span><h3>ماشي غير النتيجة… فهم كيفاش ربحات البارصا المباراة</h3><p>قراءة فالأفكار التكتيكية، تحركات اللاعبين، ونقط القوة والضعف.</p><div class="meta">تحليل معمّق · محتوى تحريري</div></div></article>
+      <article class="feature secondary-feature"><div class="feature-content"><span class="tag">ملف خاص</span><h3>هوية برشلونة: من لاماسيا للفريق الأول</h3><p>نقربو ليك الفلسفة اللي كتميز النادي.</p><div class="meta">تاريخ وهوية · محتوى تحريري</div></div></article>
+    </div>
   </section>
 
-  <footer>
-    <a href="https://www.tiktok.com/">تيك توك</a>
-    <a href="https://www.youtube.com/">يوتيوب</a>
-    <a href="mailto:azizabourigue026.com">إيميل</a>
-  </footer>
+  <section class="section wrap">
+    <div class="section-head"><div><div class="kicker">EXPLORE STORIES</div><h2>من عالم البلوغرانا</h2><p class="sub">نماذج للأبواب التحريرية اللي غادي نعتمدو عليها.</p></div></div>
+    <div class="cards">
+      <article class="card"><div class="thumb tactics"></div><div class="card-body"><span class="tag">التكتيك</span><h3>كيفاش كتخدم منظومة 4-3-3 فبرشلونة؟</h3><p>شرح مبسط للأدوار والمساحات والتحولات داخل الملعب.</p><div class="meta">قراءة تكتيكية · 5 دقايق</div></div></article>
+      <article class="card"><div class="thumb transfer"></div><div class="card-body"><span class="tag">الانتقالات</span><h3>كيفاش نفرقو بين الخبر الصحيح والإشاعة؟</h3><p>مصادر موثوقة، سياق الصفقة، ودرجة تأكيد المعلومة.</p><div class="meta">دليل المشجع · 4 دقايق</div></div></article>
+      <article class="card"><div class="thumb history"></div><div class="card-body"><span class="tag">تاريخ النادي</span><h3>حكايات صنعت شخصية برشلونة</h3><p>محطات وأساطير ولحظات بقات راسخة فذاكرة الجماهير.</p><div class="meta">من الأرشيف · 6 دقايق</div></div></article>
+    </div>
+  </section>
 
+  <section class="section wrap" id="sections">
+    <div class="section-head"><div><div class="kicker">OUR COVERAGE</div><h2>اختار الباب اللي كيعجبك</h2><p class="sub">أقسام واضحة باش توصل للمحتوى اللي كتقلب عليه بسرعة.</p></div></div>
+    <div class="category-grid">
+      <a class="category" href="#latest"><div class="cat-icon">▤</div><b>الأخبار</b><small>آخر المستجدات والتصريحات</small></a>
+      <a class="category" href="#latest"><div class="cat-icon">⌁</div><b>التحليل التكتيكي</b><small>خطط، أدوار وقراءة المباريات</small></a>
+      <a class="category" href="#latest"><div class="cat-icon">⇄</div><b>سوق الانتقالات</b><small>أخبار الصفقات ومصداقية المصادر</small></a>
+      <a class="category" href="#latest"><div class="cat-icon">★</div><b>تاريخ برشلونة</b><small>أساطير ومحطات لا تنسى</small></a>
+    </div>
+  </section>
+
+  <section class="section wrap" id="about">
+    <div class="about">
+      <div class="about-mark">BARÇA<br>DARIJA</div>
+      <div><div class="kicker">WHO WE ARE</div><h2>من أنا؟</h2><p>أنا عزيز، وصاحب مشروع «برشلونة بالدارجة». الهدف ديالي هو نقدم محتوى على البلوغرانا بالدارجة المغربية: نفهمو الكرة، نناقشو الأفكار، ونشاركو حب النادي بلا مبالغة ولا أخبار بلا مصادر.</p><p>هاد المنصة مستقلة وماشي موقع رسمي تابع لنادي برشلونة.</p><a class="btn secondary" href="#contact">تواصل معايا</a></div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="brand"><span class="crest">BD</span><span>برشلونة بالدارجة<small>BARÇA · DARija</small></span></div>
+      <div class="socials"><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="YouTube">YouTube</a><a href="mailto:">البريد الإلكتروني</a></div>
+    </div>
+    <p class="disclaimer">برشلونة بالدارجة منصة جماهيرية مستقلة، ولا تمثل نادي FC Barcelona رسمياً. جميع الحقوق والعلامات الخاصة بالنادي تعود لأصحابها.</p>
+    <p>© <span id="year"></span> برشلونة بالدارجة — محتوى بالدارجة المغربية.</p>
+  </div>
+</footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
 </body>
 </html>
