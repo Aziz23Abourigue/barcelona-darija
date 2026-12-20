@@ -3,188 +3,165 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AZ BARÇA | لوحة التحكم</title>
 <style>
+:root{--bg:#080b16;--card:#111827;--border:#263247;--blue:#0756a8;--red:#b80035;--gold:#e8bd62;--white:#f5f7fb;--muted:#9ca9bd}
 *{box-sizing:border-box}
-body{
- margin:0;background:#090b16;color:#f5f5f5;
- font-family:Arial,sans-serif;padding:18px
-}
-header{text-align:center;margin-bottom:25px}
-h1{color:#e6bd55;margin-bottom:6px}
-header p{color:#aaa}
-button,select,input,textarea{font:inherit}
-button{
- border:0;border-radius:9px;padding:11px 15px;
- cursor:pointer;font-weight:bold
-}
-.refresh{background:#173b75;color:white}
-.card{
- background:#141827;border:1px solid #29334b;
- border-radius:14px;padding:16px;margin:15px 0
-}
-.card h3{color:#f0c75e;line-height:1.6}
-.meta{font-size:12px;color:#aaa;line-height:2}
-.original{color:#ccc;line-height:1.7;font-size:14px}
-label{display:block;margin:13px 0 6px;color:#e6bd55}
-input,textarea,select{
- width:100%;padding:12px;border-radius:8px;
- border:1px solid #35405a;background:#0c1120;
- color:white;outline:none
-}
-textarea{min-height:90px;resize:vertical}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.copy{background:#174d8a;color:white}
-.review{background:#a80024;color:white}
-.source{background:#30394d;color:white}
-#status{color:#e6bd55;text-align:center;margin:15px}
-.empty{text-align:center;color:#aaa;padding:25px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(120deg,#071b42,#151020);border-bottom:2px solid var(--red)}
+h1{margin:0;font-size:25px;color:var(--gold)}
+header p{color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:16px}
+.stats{display:flex;gap:10px;margin-bottom:16px}
+.stat{flex:1;background:var(--card);padding:15px;border:1px solid var(--border);border-radius:13px}
+.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:7px}
+.tools{background:var(--card);padding:13px;border:1px solid var(--border);border-radius:13px;margin-bottom:15px}
+input,textarea,select{width:100%;background:#080f1e;color:white;border:1px solid var(--border);border-radius:9px;padding:12px;font-size:14px;margin:6px 0;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+.filters{display:flex;gap:8px;margin-top:8px}
+button{border:0;border-radius:9px;padding:11px 13px;font-weight:bold;cursor:pointer;font-size:13px}
+.filters button{flex:1;background:#202d43;color:white}
+.filters button.active{background:var(--blue)}
+.news{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:14px}
+.news h3{font-size:17px;line-height:1.6;margin:0 0 8px}
+.meta{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:10px}
+.original{color:#d8e4f8;font-size:13px;line-height:1.7;margin-bottom:12px}
+label{font-size:12px;color:var(--gold);display:block;margin-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.actions button{background:#24334c;color:white}
+.actions .primary{background:var(--blue)}
+.actions .source{background:#343044}
+.status{padding:12px;background:#17243a;border-radius:9px;color:var(--muted);font-size:13px;margin-bottom:14px}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.refresh{background:var(--red);color:white;margin-top:10px}
+small{color:var(--muted)}
+@media(max-width:430px){main{padding:11px}.news{padding:12px}.actions button{font-size:12px;padding:11px 5px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>AZ BARÇA</h1>
-<p>لوحة مراجعة الأخبار قبل النشر</p>
-<button class="refresh" onclick="loadNews()">تحديث الأخبار</button>
+<p>لوحة إدارة الأخبار والمراجعة</p>
+<button class="refresh" onclick="loadNews()">⟳ تحديث الأخبار</button>
 </header>
+<main>
+<div class="stats">
+<div class="stat">الأخبار المعلقة<strong id="count">0</strong></div>
+<div class="stat">النتائج المعروضة<strong id="shown">0</strong></div>
+</div>
 
-<div id="status">جاري تحميل الأخبار...</div>
-<div id="news"></div>
+<div class="status" id="status">جاري تحميل الأخبار...</div>
+
+<div class="tools">
+<input id="search" placeholder="🔎 ابحث عن خبر أو مصدر..." oninput="renderNews()">
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)">الكل</button>
+<button onclick="setFilter('pending',this)">معلقة</button>
+</div>
+</div>
+
+<div id="newsList"></div>
+</main>
 
 <script>
-const DATA_URL =
-"https://raw.githubusercontent.com/aziz23abourigue/barcelona-darija/main/data/pending-news.json";
+const DATA_URL='https://raw.githubusercontent.com/aziz23abourigue/barcelona-darija/main/data/pending-news.json';
+const WORKFLOW_URL='https://github.com/aziz23abourigue/barcelona-darija/actions/workflows/review-news.yml';
 
-const WORKFLOW_URL =
-"https://github.com/aziz23abourigue/barcelona-darija/actions/workflows/review-news.yml";
+let allNews=[];
+let filter='all';
 
-async function copyText(value){
- try{
-  await navigator.clipboard.writeText(value);
-  alert("تم نسخ البيانات بنجاح");
- }catch(e){
-  alert("تعذر النسخ. حاول مرة أخرى.");
- }
+function safe(v){
+return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-function safe(value){
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- }[c]));
+function setFilter(value,btn){
+filter=value;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+renderNews();
 }
 
 async function loadNews(){
- const status=document.getElementById("status");
- const container=document.getElementById("news");
+document.getElementById('status').textContent='جاري جلب الأخبار...';
+try{
+const response=await fetch(DATA_URL+'?t='+Date.now());
+if(!response.ok)throw new Error('تعذر الوصول إلى ملف الأخبار');
+const data=await response.json();
+allNews=Array.isArray(data)?data:(data.news||data.items||[]);
+document.getElementById('count').textContent=allNews.filter(n=>(n.status||'pending')==='pending').length;
+document.getElementById('status').textContent='تم تحميل الأخبار بنجاح';
+renderNews();
+}catch(e){
+document.getElementById('status').textContent='وقع خطأ: '+e.message;
+}
+}
 
- status.textContent="جاري تحميل الأخبار...";
- container.innerHTML="";
+function renderNews(){
+const query=document.getElementById('search').value.toLowerCase().trim();
+const list=allNews.filter(n=>{
+const pending=(n.status||'pending')==='pending';
+const text=[n.title,n.summary,n.source,n.source_name,n.id].join(' ').toLowerCase();
+return (filter==='all'||pending)&&text.includes(query);
+});
+document.getElementById('shown').textContent=list.length;
+const container=document.getElementById('newsList');
 
- try{
-  const response=await fetch(DATA_URL+"?t="+Date.now());
-  if(!response.ok) throw new Error("Fetch failed");
+if(!list.length){
+container.innerHTML='<div class="empty">لا توجد أخبار مطابقة للبحث.</div>';
+return;
+}
 
-  const data=await response.json();
-  const items=Array.isArray(data)?data:(data.articles||data.news||[]);
+container.innerHTML=list.map((n,i)=>{
+const id=n.id||n.news_id||'';
+const url=n.url||n.link||n.source_url||'#';
+return `
+<article class="news">
+<h3>${safe(n.title||'بدون عنوان')}</h3>
+<div class="meta">المصدر: ${safe(n.source_name||n.source||'غير معروف')}<br>
+التاريخ: ${safe(n.published_at||n.date||'غير محدد')}<br>
+الحالة: ${safe(n.status||'pending')}<br>
+ID: ${safe(id)}</div>
+<div class="original">${safe(n.summary||'لا يوجد ملخص')}</div>
 
-  const pending=items.filter(item=>
-   !item.status || item.status==="pending"
-  );
+<label>عنوان الخبر بالدارجة</label>
+<input id="title-${i}" value="${safe(n.title||'')}" placeholder="اكتب عنواناً جديداً">
 
-  status.textContent="عدد الأخبار المعلقة: "+pending.length;
+<label>ملخص الخبر</label>
+<textarea id="summary-${i}" rows="4">${safe(n.summary||'')}</textarea>
 
-  if(!pending.length){
-   container.innerHTML='<div class="empty">ما كاين حتى خبر في انتظار المراجعة.</div>';
-   return;
-  }
+<label>التصنيف</label>
+<select id="category-${i}">
+${['أخبار','انتقالات','تصريحات','إصابات','تحليل'].map(c=>`<option>${c}</option>`).join('')}
+</select>
 
-  pending.forEach((item,index)=>{
-   const card=document.createElement("section");
-   card.className="card";
+<div class="actions">
+<button class="primary" onclick="copyPublish(${i})">📋 نسخ بيانات النشر</button>
+<button onclick="copyText('${safe(id)}')">نسخ ID</button>
+<button onclick="window.open(WORKFLOW_URL,'_blank')">فتح المراجعة</button>
+<button class="source" onclick="window.open('${safe(url)}','_blank')">المصدر الأصلي ↗</button>
+</div>
+</article>`;
+}).join('');
+}
 
-   const id=safe(item.id);
-   const title=safe(item.title);
-   const summary=safe(item.summary);
-   const source=safe(item.source || item.source_name || "غير محدد");
-   const date=safe(item.published_at || item.date || "غير محدد");
-   const url=safe(item.url || item.link || item.source_url || "#");
+async function copyText(text){
+try{
+await navigator.clipboard.writeText(text);
+alert('تم النسخ بنجاح');
+}catch(e){alert('تعذر النسخ. حاول تحديد النص يدوياً.');}
+}
 
-   card.innerHTML=`
-    <h3>${title}</h3>
-    <div class="meta">
-     المصدر: ${source}<br>
-     التاريخ: ${date}<br>
-     ID: ${id}
-    </div>
-
-    <p class="original">${summary}</p>
-
-    <label>عنوان الخبر بالدارجة</label>
-    <input class="edited-title" value="${title}" placeholder="كتب عنوان الخبر">
-
-    <label>ملخص الخبر بالدارجة</label>
-    <textarea class="edited-summary" placeholder="كتب ملخصك الخاص بالدارجة..."></textarea>
-
-    <label>تصنيف الخبر</label>
-    <select class="category">
-     <option>أخبار</option>
-     <option>انتقالات</option>
-     <option>تصريحات</option>
-     <option>إصابات</option>
-     <option>تحليل</option>
-    </select>
-
-    <div class="actions">
-     <button class="copy copy-all">نسخ بيانات النشر</button>
-     <button class="copy copy-id">نسخ ID</button>
-     <button class="review">فتح المراجعة</button>
-     <button class="source">المصدر الأصلي</button>
-    </div>
-   `;
-
-   card.querySelector(".copy-all").onclick=()=>{
-    const editedTitle=card.querySelector(".edited-title").value.trim();
-    const editedSummary=card.querySelector(".edited-summary").value.trim();
-    const category=card.querySelector(".category").value;
-
-    if(!editedTitle || !editedSummary){
-     alert("خاصك تكتب العنوان والملخص أولاً.");
-     return;
-    }
-
-    copyText(
-     "news_id: "+(item.id || "")+
-     "\narticle_title: "+editedTitle+
-     "\narticle_summary: "+editedSummary+
-     "\narticle_category: "+category
-    );
-   };
-
-   card.querySelector(".copy-id").onclick=()=>{
-    copyText(String(item.id || ""));
-   };
-
-   card.querySelector(".review").onclick=()=>{
-    window.open(WORKFLOW_URL,"_blank");
-   };
-
-   card.querySelector(".source").onclick=()=>{
-    if(item.url || item.link || item.source_url){
-     window.open(item.url || item.link || item.source_url,"_blank");
-    }else{
-     alert("رابط المصدر غير متوفر.");
-    }
-   };
-
-   container.appendChild(card);
-  });
-
- }catch(error){
-  status.textContent="وقع مشكل أثناء تحميل الأخبار. حاول تحديث الصفحة.";
- }
+async function copyPublish(i){
+const n=allNews.filter(x=>(filter==='all'||(x.status||'pending')==='pending')&&[x.title,x.summary,x.source,x.source_name,x.id].join(' ').toLowerCase().includes(document.getElementById('search').value.toLowerCase().trim()))[i];
+if(!n)return;
+const id=n.id||n.news_id||'';
+const index=Array.from(document.querySelectorAll('.news')).indexOf(document.querySelectorAll('.news')[i]);
+const title=document.getElementById('title-'+i).value;
+const summary=document.getElementById('summary-'+i).value;
+const category=document.getElementById('category-'+i).value;
+const text=`news_id: ${id}\ndecision: publish\narticle_title: ${title}\narticle_summary: ${summary}\narticle_category: ${category}`;
+await copyText(text);
 }
 
 loadNews();
