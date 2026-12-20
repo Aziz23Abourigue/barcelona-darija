@@ -1,0 +1,75 @@
+
+name: Review Barça News
+
+on:
+  workflow_dispatch:
+    inputs:
+      news_id:
+        description: "ID ديال الخبر من pending-news.json"
+        required: true
+        type: string
+
+      decision:
+        description: "اختار القرار"
+        required: true
+        type: choice
+        options:
+          - publish
+          - reject
+
+      article_title:
+        description: "عنوان الخبر بالدارجة (مطلوب عند القبول)"
+        required: false
+        type: string
+
+      article_summary:
+        description: "ملخص الخبر بالدارجة (مطلوب عند القبول)"
+        required: false
+        type: string
+
+      article_category:
+        description: "تصنيف الخبر"
+        required: false
+        type: choice
+        options:
+          - أخبار
+          - انتقالات
+          - تصريحات
+          - إصابات
+          - تحليل
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Review selected news
+        env:
+          NEWS_ID: ${{ inputs.news_id }}
+          DECISION: ${{ inputs.decision }}
+          ARTICLE_TITLE: ${{ inputs.article_title }}
+          ARTICLE_SUMMARY: ${{ inputs.article_summary }}
+          ARTICLE_CATEGORY: ${{ inputs.article_category }}
+        run: |
+          python scripts/publish_news.py "$NEWS_ID" "$DECISION" "$ARTICLE_TITLE" "$ARTICLE_SUMMARY" "$ARTICLE_CATEGORY"
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pending-news.json data/articles.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Review Barça news"
+            git push
+          fi
