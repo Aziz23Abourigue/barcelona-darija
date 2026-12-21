@@ -26,6 +26,8 @@ footer{margin-top:35px;border-top:1px solid var(--line);background:#070a12;paddi
 @media(max-width:760px){.nav{height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;right:0;left:0;padding:16px 22px 20px;background:#080b16;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}.links.open{display:flex}.hero{padding-top:23px}.hero-box{min-height:410px}.hero-note{display:none}.featured-grid,.split{grid-template-columns:1fr}.feature{min-height:270px}.cards{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.about-mark{min-height:125px}.picks{grid-template-columns:1fr}}
 @media(max-width:460px){.wrap{width:min(var(--max),calc(100% - 24px))}.cards{grid-template-columns:1fr}.thumb{height:175px}.hero-box{padding:25px 20px;min-height:405px}.hero p{font-size:14px}.ticker span{font-size:10px}.section{padding-bottom:29px}.category{padding:14px;min-height:120px}.section-head{align-items:start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.card,.feature,.category,.btn{transition:none}}
+
+.article-view{display:none;min-height:65vh;padding:38px 0 60px}.article-view .article-shell{max-width:850px;margin:auto;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#121d32,#0d1423);padding:clamp(20px,4vw,42px)}.article-view h1{font-size:clamp(27px,5vw,46px);line-height:1.35;letter-spacing:0}.article-view .article-content{font-size:16px;line-height:2;color:#d8e0ed;white-space:normal}.article-view .article-content p{margin:0 0 18px}.article-source{margin-top:25px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}.article-back{display:inline-flex;margin-bottom:20px;color:var(--gold);font-weight:900;font-size:13px}.article-label{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -138,6 +140,7 @@ footer{margin-top:35px;border-top:1px solid var(--line);background:#070a12;paddi
     <div class="cards" id="publishedArticles"><p class="sub">جاري تحميل المقالات...</p></div>
   </section>
 </main>
+<section id="articleView" class="article-view wrap" aria-live="polite"></section>
 
 <footer id="contact">
   <div class="wrap">
@@ -158,36 +161,68 @@ menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');me
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// عرض المقالات المنشورة من نفس ملف JSON المستعمل سابقاً.
+// المقالات: الأخبار الخارجية تُقرأ داخل AZ BARÇA مع رابط واضح للمصدر، والمقالات الأصلية تعرض نصها الكامل إن توفر.
+let publishedArticles=[];
+const articleView=document.getElementById('articleView');
+const mainContent=document.querySelector('main');
+const siteFooter=document.querySelector('footer');
+function safeText(value){return String(value??'').trim();}
+function showArticle(article){
+  if(!article)return;
+  const title=safeText(article.title)||'مقال AZ BARÇA';
+  const summary=safeText(article.summary||article.description);
+  const category=safeText(article.category)||'برشلونة';
+  const date=safeText(article.published_at||article.date);
+  const source=safeText(article.source_url||article.url||article.link);
+  const rawBody=article.content||article.body||article.article_body||article.full_text||'';
+  const bodyText=Array.isArray(rawBody)?rawBody.join('\n\n'):safeText(rawBody);
+  articleView.replaceChildren();
+  const shell=document.createElement('article');shell.className='article-shell';
+  const back=document.createElement('a');back.className='article-back';back.href='#published';back.textContent='← الرجوع للمقالات';
+  const label=document.createElement('div');label.className='article-label';label.textContent='AZ BARÇA  /  '+category;
+  const h=document.createElement('h1');h.textContent=title;
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=date;
+  const content=document.createElement('div');content.className='article-content';
+  const textToShow=bodyText||summary;
+  if(textToShow){textToShow.split(/\n\s*\n/).filter(Boolean).forEach(part=>{const p=document.createElement('p');p.textContent=part;content.appendChild(p);});}
+  if(!bodyText){const note=document.createElement('p');note.className='sub';note.textContent='هذا ملخص الخبر داخل AZ BARÇA. للاطلاع على التغطية الكاملة والتفاصيل الأصلية، استعمل رابط المصدر أدناه.';content.appendChild(note);}
+  const actions=document.createElement('div');actions.className='article-source';
+  if(source){const sourceLink=document.createElement('a');sourceLink.className='btn primary';sourceLink.href=source;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='قراءة المصدر الأصلي ↗';actions.appendChild(sourceLink);}
+  const backBottom=document.createElement('a');backBottom.className='btn secondary';backBottom.href='#published';backBottom.textContent='العودة إلى AZ BARÇA';actions.appendChild(backBottom);
+  shell.append(back,label,h,meta,content,actions);articleView.appendChild(shell);
+  mainContent.style.display='none';siteFooter.style.display='none';articleView.style.display='block';window.scrollTo(0,0);
+}
+function closeArticle(){articleView.style.display='none';mainContent.style.display='';siteFooter.style.display='';}
+function handleArticleRoute(){
+  const match=location.hash.match(/^#read=(.+)$/);
+  if(!match){closeArticle();return;}
+  const key=decodeURIComponent(match[1]);
+  const article=publishedArticles.find((item,index)=>safeText(item.id||item.news_id||item.slug||index)===key);
+  if(article)showArticle(article);else closeArticle();
+}
+window.addEventListener('hashchange',handleArticleRoute);
 async function loadPublishedArticles(){
-  const host=document.getElementById('publishedArticles');
-  if(!host)return;
+  const host=document.getElementById('publishedArticles');if(!host)return;
   try{
     const response=await fetch('./data/articles.json',{cache:'no-store'});
     if(!response.ok)throw new Error('articles unavailable');
     const data=await response.json();
-    const articles=Array.isArray(data)?data:(data.articles||[]);
-    if(!articles.length){host.innerHTML='<p class="sub">مازال ما تنشروش مقالات. رجع قريباً لاكتشاف الجديد.</p>';return;}
-    host.innerHTML=articles.slice(0,9).map(article=>{
-      const title=String(article.title||'مقال جديد');
-      const summary=String(article.summary||'');
-      const category=String(article.category||'برشلونة');
-      const date=String(article.published_at||article.date||'');
-      const slug=String(article.slug||'');
-      const source=String(article.source_url||article.url||article.link||'');
-      const href=slug?'./articles/'+encodeURIComponent(slug)+'.html':(source||'#');
-      const card=document.createElement('article');
-      card.className='card';
+    publishedArticles=Array.isArray(data)?data:(data.articles||[]);
+    if(!publishedArticles.length){host.innerHTML='<p class="sub">مازال ما تنشروش مقالات. رجع قريباً لاكتشاف الجديد.</p>';return;}
+    host.replaceChildren();
+    publishedArticles.slice(0,9).forEach((article,index)=>{
+      const key=safeText(article.id||article.news_id||article.slug||index);
+      const card=document.createElement('article');card.className='card';
       const thumb=document.createElement('div');thumb.className='thumb';
       const body=document.createElement('div');body.className='card-body';
-      const tag=document.createElement('span');tag.className='tag';tag.textContent=category;
-      const heading=document.createElement('h3');heading.textContent=title;
-      const desc=document.createElement('p');desc.textContent=summary;
-      const meta=document.createElement('div');meta.className='meta';meta.textContent=date;
-      const link=document.createElement('a');link.className='text-link';link.href=href;link.textContent='اقرأ المقال ←';
-      if(source&&!slug){link.target='_blank';link.rel='noopener noreferrer';}
-      body.append(tag,heading,desc,meta,link);card.append(thumb,body);return card.outerHTML;
-    }).join('');
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=safeText(article.category)||'برشلونة';
+      const heading=document.createElement('h3');heading.textContent=safeText(article.title)||'مقال جديد';
+      const desc=document.createElement('p');desc.textContent=safeText(article.summary||article.description);
+      const meta=document.createElement('div');meta.className='meta';meta.textContent=safeText(article.published_at||article.date);
+      const link=document.createElement('a');link.className='text-link';link.href='#read='+encodeURIComponent(key);link.textContent='اقرأ داخل AZ BARÇA ←';
+      body.append(tag,heading,desc,meta,link);card.append(thumb,body);host.appendChild(card);
+    });
+    handleArticleRoute();
   }catch(e){host.innerHTML='<p class="sub">تعذر تحميل المقالات حالياً. حاول مرة أخرى لاحقاً.</p>';console.warn('Could not load published articles',e);}
 }
 loadPublishedArticles();
