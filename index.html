@@ -4,95 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b16">
-<meta name="description" content="برشلونة بالدارجة المغربية: أخبار، تحليلات تكتيكية، انتقالات وتاريخ البلوغرانا.">
-<meta property="og:title" content="برشلونة بالدارجة | Barça Darija">
-<meta property="og:description" content="البارصا بعين مغربية. أخبار وتحليلات بالدارجة المغربية.">
-<title>برشلونة بالدارجة | Barça Darija</title>
+<meta name="description" content="AZ BARÇA — منصة جماهيرية مستقلة لعشاق برشلونة. أخبار، انتقالات، مباريات، تحليلات وتاريخ البلوغرانا.">
+<meta property="og:title" content="AZ BARÇA | Premium Fan Platform">
+<meta property="og:description" content="Your club. Your passion. Your platform.">
+<title>AZ BARÇA | Premium Fan Platform</title>
 <style>
-:root{--bg:#080b16;--panel:#101729;--panel2:#141e33;--blue:#0756a8;--red:#a90836;--gold:#e7bd67;--text:#f5f7fb;--muted:#a9b4c7;--line:#26324a;--radius:19px;--max:1160px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#142c50 0,transparent 38%),radial-gradient(ellipse at 0% 35%,#2b0d27 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
-a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}
-.topline{height:4px;background:linear-gradient(90deg,var(--red),#e5b64f,var(--blue))}
-header{position:sticky;top:0;z-index:20;background:#080b16eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.2px}
-.crest{width:42px;height:46px;display:grid;place-items:center;clip-path:polygon(8% 0,92% 0,88% 72%,50% 100%,12% 72%);background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50%);font-size:12px;font-weight:1000;color:white;text-shadow:0 2px 5px #000}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px;font-weight:700}
-.links{display:flex;align-items:center;gap:25px;color:#cbd4e4;font-size:14px;font-weight:700}
-.links a:hover,.links a.active{color:var(--gold)}
-.menu{display:none;background:var(--panel);border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
-.hero{padding:58px 0 34px}
-.hero-box{position:relative;overflow:hidden;min-height:420px;border:1px solid #ffffff1a;border-radius:28px;background:linear-gradient(100deg,#080b16 0%,#0b1830 48%,#142c50 100%);display:flex;align-items:center;padding:clamp(26px,5vw,62px);box-shadow:0 24px 80px #0006}
-.hero-box:before{content:"FCB";position:absolute;left:-15px;bottom:-110px;font-size:clamp(180px,30vw,390px);font-weight:1000;letter-spacing:-20px;color:#ffffff08;direction:ltr;line-height:1}
-.hero-box:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,#080b1666),repeating-linear-gradient(120deg,transparent 0 45px,#ffffff05 46px 47px);pointer-events:none}
-.hero-copy{position:relative;z-index:1;max-width:650px}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1px}
-.eyebrow:before{content:"";width:24px;height:2px;background:var(--gold)}
-h1{font-size:clamp(36px,6vw,66px);line-height:1.16;margin:17px 0 14px;font-weight:1000;letter-spacing:-1.7px}
-h1 span{background:linear-gradient(90deg,#f5d58e,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:17px;color:#c4cee0;max-width:560px;margin:0 0 25px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;font-weight:900;font-size:14px;border:1px solid #ffffff20;transition:.2s}
-.btn.primary{background:linear-gradient(110deg,var(--red),#d21b4a);box-shadow:0 9px 25px #a9083640}
-.btn.secondary{background:#ffffff0b}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.hero-note{position:absolute;left:38px;bottom:28px;z-index:1;color:#ffffff77;font-size:11px;letter-spacing:2px;direction:ltr}
-.ticker{border:1px solid var(--line);background:#0e1525;border-radius:13px;display:flex;align-items:center;overflow:hidden;margin:0 0 48px}
-.ticker strong{background:var(--red);padding:11px 16px;font-size:12px;white-space:nowrap}
-.ticker span{padding:9px 16px;color:#d7deeb;font-size:13px}
-.section{padding:22px 0 42px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
-.kicker{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px}
-h2{font-size:clamp(24px,3vw,34px);margin:3px 0 0;line-height:1.3}
-.sub{color:var(--muted);font-size:13px;margin:5px 0 0}
-.text-link{color:var(--gold);font-size:13px;font-weight:900;white-space:nowrap}
-.feature-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:17px}
-.feature{min-height:310px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(140deg,#183d68,#101729 65%);display:flex;align-items:end;padding:25px}
-.feature:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060913 0%,#060913aa 42%,transparent 100%),radial-gradient(circle at 72% 28%,#d71b4b55,transparent 30%)}
-.feature.secondary-feature{background:linear-gradient(135deg,#4a1230,#17233e 75%)}
-.feature-content{position:relative;z-index:1}
-.tag{display:inline-block;background:#ffffff16;border:1px solid #ffffff2b;color:#f6d99d;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:900}
-.feature h3{font-size:clamp(21px,3vw,30px);line-height:1.35;margin:12px 0 8px}
-.feature p{color:#c0cad9;font-size:13px;margin:0;max-width:550px}
-.meta{color:#8794aa;font-size:11px;margin-top:13px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#121c30,#0d1423);transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#536b91}
-.thumb{height:150px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3970,#8e123c)}
-.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffffff30,transparent 28%),linear-gradient(130deg,transparent 30%,#ffffff12 31% 32%,transparent 33%),repeating-linear-gradient(90deg,transparent 0 40px,#ffffff0a 41px 42px)}
-.thumb:after{position:absolute;inset:auto 14px 8px auto;font-size:48px;font-weight:1000;color:#ffffff24;direction:ltr}
-.thumb.tactics{background:linear-gradient(135deg,#075b50,#12243b)}.thumb.tactics:after{content:"4-3-3"}
-.thumb.transfer{background:linear-gradient(135deg,#5b1739,#17223e)}.thumb.transfer:after{content:"↔"}
-.thumb.history{background:linear-gradient(135deg,#6b4a19,#1d2434)}.thumb.history:after{content:"1899"}
-.card-body{padding:17px}.card h3{font-size:17px;line-height:1.5;margin:9px 0 7px}.card p{color:var(--muted);font-size:12px;margin:0}.card .meta{margin-top:12px}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.category{padding:20px;border:1px solid var(--line);border-radius:16px;background:#101729;min-height:140px;transition:.2s}
-.category:hover{background:#17243b;border-color:#52688d;transform:translateY(-3px)}
-.cat-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--red));font-size:18px;margin-bottom:12px}
-.category b{display:block;font-size:15px}.category small{color:var(--muted);font-size:11px}
-.about{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#101729,#101729cc)}
-.about-mark{min-height:190px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle,#244c78,#11182a 65%);font-size:clamp(45px,8vw,80px);font-weight:1000;letter-spacing:-5px;direction:ltr;text-shadow:0 8px 35px #000}
-.about p{color:#b7c2d4;font-size:14px}
-footer{margin-top:40px;border-top:1px solid var(--line);background:#070a12;padding:30px 0 22px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-footer p,footer a{color:#8995a9;font-size:12px}
-.socials{display:flex;gap:15px}
-.disclaimer{font-size:10px;color:#667187;margin-top:22px}
-@media(max-width:760px){.nav{height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;right:0;left:0;padding:16px 22px 20px;background:#080b16;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}.links.open{display:flex}.hero{padding-top:28px}.hero-box{min-height:390px}.hero-note{display:none}.feature-grid{grid-template-columns:1fr}.feature{min-height:270px}.cards{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.about-mark{min-height:130px}}
-@media(max-width:460px){.wrap{width:min(var(--max),calc(100% - 24px))}.cards{grid-template-columns:1fr}.thumb{height:175px}.hero-box{padding:25px 20px;min-height:410px}.hero p{font-size:15px}.ticker span{font-size:11px}.section{padding-bottom:30px}.category{padding:15px;min-height:130px}}
+:root{--bg:#080b16;--surface:#101729;--surface2:#151f34;--blue:#0756a8;--red:#b20d3d;--gold:#e7bd67;--text:#f5f7fb;--muted:#a9b4c7;--line:#26324a;--radius:20px;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 85% -8%,#17365e 0,transparent 34%),radial-gradient(ellipse at 0 35%,#2b0d27 0,transparent 29%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.topline{height:4px;background:linear-gradient(90deg,var(--red),var(--gold),var(--blue))}
+header{position:sticky;top:0;z-index:50;background:#080b16ed;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.3px}.crest{width:43px;height:47px;display:grid;place-items:center;clip-path:polygon(8% 0,92% 0,88% 72%,50% 100%,12% 72%);background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50%);font-size:13px;font-weight:1000;color:white;text-shadow:0 2px 5px #000}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;font-weight:750}.links{display:flex;align-items:center;gap:27px;color:#cbd4e4;font-size:14px;font-weight:750}.links a{transition:color .2s}.links a:hover,.links a.active{color:var(--gold)}.menu{display:none;background:var(--surface);border:1px solid var(--line);color:white;border-radius:11px;padding:8px 12px}
+.hero{padding:34px 0 25px}.hero-box{position:relative;isolation:isolate;overflow:hidden;min-height:470px;border:1px solid #ffffff20;border-radius:28px;background:linear-gradient(90deg,#080b16 0%,#0b1830e8 47%,#142c50a8 100%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:clamp(25px,5vw,65px);box-shadow:0 24px 80px #0007}.hero-box:before{content:"AZ";position:absolute;z-index:-1;left:-18px;bottom:-125px;font-size:clamp(220px,34vw,420px);font-weight:1000;letter-spacing:-25px;color:#ffffff0a;direction:ltr;line-height:1}.hero-box:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#080b1670),repeating-linear-gradient(125deg,transparent 0 48px,#ffffff07 49px 50px);pointer-events:none}.hero-copy{position:relative;z-index:1;max-width:690px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:11px;font-weight:950;letter-spacing:1.6px}.eyebrow:before{content:"";width:25px;height:2px;background:var(--gold)}h1{font-size:clamp(37px,6.2vw,72px);line-height:1.1;margin:17px 0;font-weight:1000;letter-spacing:-1.8px}h1 span{background:linear-gradient(90deg,#f5d58e,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{font-size:16px;color:#d0d8e7;max-width:570px;margin:0 0 25px}.actions{display:flex;flex-wrap:wrap;gap:11px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:12px;font-weight:900;font-size:13px;border:1px solid #ffffff24;transition:.25s}.btn.primary{background:linear-gradient(110deg,var(--red),#d21b4a);box-shadow:0 9px 25px #a9083640}.btn.secondary{background:#ffffff0d}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}.hero-note{position:absolute;left:30px;bottom:25px;z-index:1;color:#ffffff80;font-size:10px;letter-spacing:2px;direction:ltr}
+.ticker{border:1px solid var(--line);background:#0e1525;border-radius:13px;display:flex;align-items:center;overflow:hidden;margin:0 auto 36px}.ticker strong{background:var(--red);padding:10px 16px;font-size:11px;letter-spacing:1px;white-space:nowrap}.ticker span{padding:9px 15px;color:#d7deeb;font-size:12px}
+.section{padding:22px 0 38px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.kicker{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:1.6px}h2{font-size:clamp(23px,3vw,33px);margin:3px 0 0;line-height:1.3}.sub{color:var(--muted);font-size:12px;margin:5px 0 0}.text-link{color:var(--gold);font-size:12px;font-weight:900;white-space:nowrap}
+.featured-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.feature{min-height:330px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(0deg,#060913 0%,#060913a8 48%,#06091312 100%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=80') center/cover;display:flex;align-items:end;padding:24px;transition:transform .3s,border-color .3s}.feature:hover{transform:translateY(-4px);border-color:#7185a5}.feature.secondary-feature{background:linear-gradient(0deg,#060913 0%,#060913b8 52%,#06091318 100%),url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=900&q=80') center/cover}.feature-content{position:relative;z-index:1}.tag{display:inline-block;background:#ffffff18;border:1px solid #ffffff35;color:#f6d99d;padding:4px 9px;border-radius:6px;font-size:10px;font-weight:900}.feature h3{font-size:clamp(20px,3vw,29px);line-height:1.35;margin:11px 0 7px}.feature p{color:#c0cad9;font-size:12px;margin:0;max-width:550px}.meta{color:#91a0b8;font-size:10px;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#121c30,#0d1423);transition:.25s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#536b91;box-shadow:0 14px 35px #0003}.thumb{height:158px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3970,#8e123c)}.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffffff30,transparent 28%),linear-gradient(130deg,transparent 30%,#ffffff12 31% 32%,transparent 33%),repeating-linear-gradient(90deg,transparent 0 40px,#ffffff0a 41px 42px)}.thumb:after{position:absolute;inset:auto 14px 8px auto;font-size:48px;font-weight:1000;color:#ffffff24;direction:ltr}.thumb.tactics{background:linear-gradient(135deg,#075b50,#12243b)}.thumb.tactics:after{content:"4-3-3"}.thumb.transfer{background:linear-gradient(135deg,#5b1739,#17223e)}.thumb.transfer:after{content:"↔"}.thumb.history{background:linear-gradient(135deg,#6b4a19,#1d2434)}.thumb.history:after{content:"1899"}.thumb.match{background:linear-gradient(135deg,#123c73,#18223a)}.thumb.match:after{content:"90′"}.card-body{padding:16px}.card h3{font-size:16px;line-height:1.5;margin:9px 0 7px}.card p{color:var(--muted);font-size:11px;margin:0}.card .meta{margin-top:11px}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121d32,#0d1423);padding:20px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-title h3{font-size:17px;margin:0}.match-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}.match-row:last-child{border-bottom:0}.team{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13px}.team-badge{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:10px}.match-center{text-align:center;color:var(--gold);font-size:12px;font-weight:900}.match-center small{display:block;color:var(--muted);font-size:10px;font-weight:600}.vote-options{display:grid;gap:9px}.vote-option{width:100%;text-align:right;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:var(--text);padding:10px 12px;cursor:pointer;transition:.2s}.vote-option:hover{border-color:var(--gold);background:#ffffff12}.vote-option:disabled{cursor:default;opacity:.8}.vote-result{height:5px;background:#ffffff12;border-radius:9px;margin-top:7px;overflow:hidden}.vote-result span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));width:0}.vote-note{font-size:10px;color:var(--muted);margin-top:11px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{padding:18px;border:1px solid var(--line);border-radius:15px;background:#101729;min-height:130px;transition:.25s}.category:hover{background:#17243b;border-color:#52688d;transform:translateY(-3px)}.cat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--red));font-size:17px;margin-bottom:10px}.category b{display:block;font-size:14px}.category small{color:var(--muted);font-size:10px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pick{border:1px solid var(--line);border-radius:17px;padding:20px;background:linear-gradient(120deg,#172b48,#101729);position:relative;overflow:hidden}.pick:after{content:"AZ";position:absolute;left:8px;bottom:-42px;font-size:110px;font-weight:1000;color:#ffffff08;direction:ltr}.pick>*{position:relative;z-index:1}.pick h3{margin:9px 0 5px;font-size:18px}.pick p{margin:0;color:var(--muted);font-size:12px}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;padding:27px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#101729,#101729cc)}.about-mark{min-height:180px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle,#244c78,#11182a 65%);font-size:clamp(45px,8vw,80px);font-weight:1000;letter-spacing:-5px;direction:ltr;text-shadow:0 8px 35px #000}.about p{color:#b7c2d4;font-size:13px}
+footer{margin-top:35px;border-top:1px solid var(--line);background:#070a12;padding:28px 0 20px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}footer p,footer a{color:#8995a9;font-size:11px}.socials{display:flex;gap:15px;flex-wrap:wrap}.footer-links{display:flex;gap:15px;flex-wrap:wrap}.disclaimer{font-size:10px;color:#667187;margin-top:20px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.nav{height:66px}.menu{display:block}.links{display:none;position:absolute;top:66px;right:0;left:0;padding:16px 22px 20px;background:#080b16;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}.links.open{display:flex}.hero{padding-top:23px}.hero-box{min-height:410px}.hero-note{display:none}.featured-grid,.split{grid-template-columns:1fr}.feature{min-height:270px}.cards{grid-template-columns:1fr 1fr}.category-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.about-mark{min-height:125px}.picks{grid-template-columns:1fr}}
+@media(max-width:460px){.wrap{width:min(var(--max),calc(100% - 24px))}.cards{grid-template-columns:1fr}.thumb{height:175px}.hero-box{padding:25px 20px;min-height:405px}.hero p{font-size:14px}.ticker span{font-size:10px}.section{padding-bottom:29px}.category{padding:14px;min-height:120px}.section-head{align-items:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.card,.feature,.category,.btn{transition:none}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#home" aria-label="برشلونة بالدارجة">
-      <span class="crest">BD</span>
-      <span>برشلونة بالدارجة<small>BARÇA · DARija</small></span>
-    </a>
+    <a class="brand" href="#home" aria-label="AZ BARÇA"><span class="crest">AZ</span><span>AZ BARÇA<small>PREMIUM FAN PLATFORM</small></span></a>
     <button class="menu" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
     <nav class="links" id="navLinks">
-      <a class="active" href="#home">الرئيسية</a><a href="#latest">آخر المقالات</a><a href="#sections">الأقسام</a><a href="#about">من أنا</a><a href="#contact">تواصل</a>
+      <a class="active" href="#home">الرئيسية</a><a href="#latest">الأخبار</a><a href="#transfers">الانتقالات</a><a href="#matches">المباريات</a><a href="#history">تاريخ برشلونة</a>
     </nav>
   </div>
 </header>
@@ -100,75 +43,122 @@ footer p,footer a{color:#8995a9;font-size:12px}
   <section class="hero wrap">
     <div class="hero-box">
       <div class="hero-copy">
-        <div class="eyebrow">البارصا بعين مغربية</div>
-        <h1>كل حكاية عندها<br><span>ألوان البلوغرانا</span></h1>
-        <p>الأخبار، التحليل والتكتيك ديال برشلونة… بالدارجة المغربية وبأسلوب قريب من المشجع المغربي.</p>
-        <div class="actions"><a class="btn primary" href="#latest">اكتشف آخر المقالات ←</a><a class="btn secondary" href="#about">تعرف على المشروع</a></div>
+        <div class="eyebrow">MORE THAN A CLUB</div>
+        <h1>THE HOME OF<br><span>BARÇA PASSION</span></h1>
+        <p>كل ما يخص برشلونة، من آخر الأخبار والانتقالات إلى التحليلات والتاريخ، برؤية جماهيرية مغربية.</p>
+        <div class="actions"><a class="btn primary" href="#latest">اكتشف آخر الأخبار ←</a><a class="btn secondary" href="#picks">محتوى AZ المختار</a></div>
       </div>
-      <div class="hero-note">MÉS QUE UN CLUB · MORE THAN A CLUB</div>
+      <div class="hero-note">YOUR CLUB · YOUR PASSION · YOUR PLATFORM</div>
+    </div>
+  </section>
+  <div class="wrap ticker"><strong>AZ BARÇA</strong><span>YOUR CLUB. YOUR PASSION. YOUR PLATFORM.</span></div>
+
+  <section class="section wrap reveal" id="latest">
+    <div class="section-head"><div><div class="kicker">AZ BARÇA — FEATURED</div><h2>واجهة البلوغرانا</h2><p class="sub">المواضيع الأبرز، بقراءة جماهيرية ورؤية واضحة.</p></div><a class="text-link" href="#published">آخر المنشورات ←</a></div>
+    <div class="featured-grid">
+      <article class="feature"><div class="feature-content"><span class="tag">تحليل المباريات</span><h3>ماشي غير النتيجة… شنو وقع تكتيكياً داخل الملعب؟</h3><p>قراءة فالأفكار، تحركات اللاعبين، ونقط القوة والضعف.</p><div class="meta">AZ ANALYSIS · محتوى تحريري</div></div></article>
+      <article class="feature secondary-feature"><div class="feature-content"><span class="tag">ملف خاص</span><h3>هوية برشلونة: حكاية كتفوت حدود الملعب</h3><p>من التكوين والفلسفة إلى الأجيال اللي صنعت التاريخ.</p><div class="meta">BARÇA CULTURE · محتوى تحريري</div></div></article>
     </div>
   </section>
 
-  <div class="wrap ticker"><strong>BARÇA NEWS</strong><span>منصة مستقلة لمحبي برشلونة — محتوى بالدارجة المغربية، وتحليل بعيد على التهويل.</span></div>
-
-  <section class="section wrap" id="latest">
-    <div class="section-head"><div><div class="kicker">THE LATEST</div><h2>واجهة الأخبار والتحليلات</h2><p class="sub">أهم المواضيع اللي غادي تلقاها فبرشلونة بالدارجة.</p></div><a class="text-link" href="#sections">جميع الأقسام ←</a></div>
-    <div class="feature-grid">
-      <article class="feature"><div class="feature-content"><span class="tag">تحليل المباريات</span><h3>ماشي غير النتيجة… فهم كيفاش ربحات البارصا المباراة</h3><p>قراءة فالأفكار التكتيكية، تحركات اللاعبين، ونقط القوة والضعف.</p><div class="meta">تحليل معمّق · محتوى تحريري</div></div></article>
-      <article class="feature secondary-feature"><div class="feature-content"><span class="tag">ملف خاص</span><h3>هوية برشلونة: من لاماسيا للفريق الأول</h3><p>نقربو ليك الفلسفة اللي كتميز النادي.</p><div class="meta">تاريخ وهوية · محتوى تحريري</div></div></article>
-    </div>
-  </section>
-
-  <section class="section wrap">
-    <div class="section-head"><div><div class="kicker">EXPLORE STORIES</div><h2>من عالم البلوغرانا</h2><p class="sub">نماذج للأبواب التحريرية اللي غادي نعتمدو عليها.</p></div></div>
+  <section class="section wrap reveal" id="transfers">
+    <div class="section-head"><div><div class="kicker">TRANSFER ZONE</div><h2>سوق الانتقالات</h2><p class="sub">الأخبار، الشائعات، والصفقات مع الاهتمام بمصداقية المصادر.</p></div></div>
     <div class="cards">
-      <article class="card"><div class="thumb tactics"></div><div class="card-body"><span class="tag">التكتيك</span><h3>كيفاش كتخدم منظومة 4-3-3 فبرشلونة؟</h3><p>شرح مبسط للأدوار والمساحات والتحولات داخل الملعب.</p><div class="meta">قراءة تكتيكية · 5 دقايق</div></div></article>
-      <article class="card"><div class="thumb transfer"></div><div class="card-body"><span class="tag">الانتقالات</span><h3>كيفاش نفرقو بين الخبر الصحيح والإشاعة؟</h3><p>مصادر موثوقة، سياق الصفقة، ودرجة تأكيد المعلومة.</p><div class="meta">دليل المشجع · 4 دقايق</div></div></article>
-      <article class="card"><div class="thumb history"></div><div class="card-body"><span class="tag">تاريخ النادي</span><h3>حكايات صنعت شخصية برشلونة</h3><p>محطات وأساطير ولحظات بقات راسخة فذاكرة الجماهير.</p><div class="meta">من الأرشيف · 6 دقايق</div></div></article>
+      <article class="card"><div class="thumb transfer"></div><div class="card-body"><span class="tag">TRANSFER WATCH</span><h3>كل ما يهم جماهير برشلونة في سوق الانتقالات</h3><p>متابعة الملفات والاهتمامات وتطورات المفاوضات.</p><div class="meta">AZ TRANSFER DESK</div></div></article>
+      <article class="card"><div class="thumb tactics"></div><div class="card-body"><span class="tag">تحليل الصفقة</span><h3>واش اللاعب مناسب للمشروع الرياضي؟</h3><p>قراءة فالدور التكتيكي والاحتياجات قبل الحكم على أي صفقة.</p><div class="meta">رأي وتحليل</div></div></article>
+      <article class="card"><div class="thumb"></div><div class="card-body"><span class="tag">FACT CHECK</span><h3>الخبر الرسمي ولا مجرد إشاعة؟</h3><p>نفرقو بين المصادر والتقارير والتكهنات.</p><div class="meta">دليل المشجع</div></div></article>
     </div>
   </section>
 
-  <section class="section wrap" id="sections">
-    <div class="section-head"><div><div class="kicker">OUR COVERAGE</div><h2>اختار الباب اللي كيعجبك</h2><p class="sub">أقسام واضحة باش توصل للمحتوى اللي كتقلب عليه بسرعة.</p></div></div>
+  <section class="section wrap reveal" id="matches">
+    <div class="section-head"><div><div class="kicker">MATCH CENTER</div><h2>المباريات والنتائج</h2><p class="sub">مساحة مخصصة لمتابعة مواعيد ومباريات البلوغرانا.</p></div></div>
+    <div class="split">
+      <div class="panel">
+        <div class="panel-title"><h3>مركز المباريات</h3><span class="tag">FC BARCELONA</span></div>
+        <div class="match-row"><div class="team"><span class="team-badge">FCB</span> برشلونة</div><div class="match-center">قريباً<small>سيتم ربط جدول المباريات لاحقاً</small></div><div class="team"><span class="team-badge">VS</span> الخصم</div></div>
+        <p class="sub">هاد المساحة حالياً تصميم تجريبي، ما فيهاش مواعيد أو نتائج مباشرة.</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><h3>تابع آخر المستجدات</h3><span class="kicker">MATCHDAY</span></div>
+        <p class="sub">تحليلات قبل المباراة، قراءة بعد صافرة النهاية، وأبرز الأرقام.</p>
+        <a class="btn secondary" href="#published">اكتشف المقالات</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap reveal" id="history">
+    <div class="section-head"><div><div class="kicker">THE LEGACY</div><h2>تاريخ برشلونة</h2><p class="sub">أساطير ومحطات صنعت هوية النادي.</p></div></div>
+    <div class="cards">
+      <article class="card"><div class="thumb history"></div><div class="card-body"><span class="tag">HISTORY</span><h3>حكاية تأسيس نادي برشلونة</h3><p>البدايات والهوية اللي رافقت النادي عبر الأجيال.</p></div></article>
+      <article class="card"><div class="thumb tactics"></div><div class="card-body"><span class="tag">LEGENDS</span><h3>أساطير خلات بصمتها</h3><p>نجوم ومدربون ساهموا في كتابة تاريخ البلوغرانا.</p></div></article>
+      <article class="card"><div class="thumb transfer"></div><div class="card-body"><span class="tag">ICONIC MOMENTS</span><h3>ليالي ما كتتنساوش</h3><p>لحظات كبيرة بقات حاضرة في ذاكرة الجماهير.</p></div></article>
+    </div>
+  </section>
+
+  <section class="section wrap reveal" id="picks">
+    <div class="section-head"><div><div class="kicker">AZ BARÇA PICKS</div><h2>اختيارات AZ</h2><p class="sub">مساحة للمقالات والتحليلات اللي تستاهل قراءة معمقة.</p></div></div>
+    <div class="picks">
+      <article class="pick"><span class="tag">TACTICAL DEEP DIVE</span><h3>قراءة تكتيكية من زاوية مختلفة</h3><p>تحليل الأفكار والمساحات والأدوار داخل منظومة الفريق.</p></article>
+      <article class="pick"><span class="tag">FAN STORIES</span><h3>صوت الجماهير وقصص البلوغرانا</h3><p>آراء ومقالات جماهيرية تحتفي بالنقاش والاختلاف.</p></article>
+    </div>
+  </section>
+
+  <section class="section wrap reveal" id="community">
+    <div class="section-head"><div><div class="kicker">CULER COMMUNITY</div><h2>صوت الجماهير</h2><p class="sub">تفاعل تجريبي بسيط. التصويت محلي على جهازك، وليس استطلاعاً عاماً.</p></div></div>
+    <div class="panel">
+      <div class="panel-title"><h3>شكون كان نجم المباراة؟</h3><span class="tag">FAN POLL</span></div>
+      <div class="vote-options" id="voteOptions">
+        <button class="vote-option" data-player="Pedri">Pedri</button>
+        <button class="vote-option" data-player="Lamine Yamal">Lamine Yamal</button>
+        <button class="vote-option" data-player="Raphinha">Raphinha</button>
+      </div>
+      <p class="vote-note" id="voteNote" aria-live="polite">اختار لاعبك المفضل. تقدر تصوت مرة واحدة من هاد المتصفح.</p>
+    </div>
+  </section>
+
+  <section class="section wrap reveal" id="sections">
+    <div class="section-head"><div><div class="kicker">EXPLORE AZ BARÇA</div><h2>اكتشف المنصة</h2><p class="sub">الأقسام الرئيسية ديال AZ BARÇA.</p></div></div>
     <div class="category-grid">
       <a class="category" href="#latest"><div class="cat-icon">▤</div><b>الأخبار</b><small>آخر المستجدات والتصريحات</small></a>
-      <a class="category" href="#latest"><div class="cat-icon">⌁</div><b>التحليل التكتيكي</b><small>خطط، أدوار وقراءة المباريات</small></a>
-      <a class="category" href="#latest"><div class="cat-icon">⇄</div><b>سوق الانتقالات</b><small>أخبار الصفقات ومصداقية المصادر</small></a>
-      <a class="category" href="#latest"><div class="cat-icon">★</div><b>تاريخ برشلونة</b><small>أساطير ومحطات لا تنسى</small></a>
+      <a class="category" href="#transfers"><div class="cat-icon">⇄</div><b>الانتقالات</b><small>الصفقات والشائعات</small></a>
+      <a class="category" href="#matches"><div class="cat-icon">◷</div><b>المباريات</b><small>المواعيد والنتائج والتحليل</small></a>
+      <a class="category" href="#history"><div class="cat-icon">★</div><b>تاريخ برشلونة</b><small>الأساطير واللحظات الخالدة</small></a>
     </div>
   </section>
 
-  <section class="section wrap" id="about">
+  <section class="section wrap reveal" id="about">
     <div class="about">
-      <div class="about-mark">BARÇA<br>DARIJA</div>
-      <div><div class="kicker">WHO WE ARE</div><h2>من أنا؟</h2><p>أنا عزيز، وصاحب مشروع «برشلونة بالدارجة». الهدف ديالي هو نقدم محتوى على البلوغرانا بالدارجة المغربية: نفهمو الكرة، نناقشو الأفكار، ونشاركو حب النادي بلا مبالغة ولا أخبار بلا مصادر.</p><p>هاد المنصة مستقلة وماشي موقع رسمي تابع لنادي برشلونة.</p><a class="btn secondary" href="#contact">تواصل معايا</a></div>
+      <div class="about-mark">AZ<br>BARÇA</div>
+      <div><div class="kicker">ABOUT THE PLATFORM</div><h2>منصة جماهيرية بروح برشلونية</h2><p>AZ BARÇA مساحة مستقلة لعشاق برشلونة، تجمع الأخبار والانتقالات والتحليل والتاريخ وآراء الجماهير، بمزيج من الدارجة المغربية والفصحى.</p><p>المنصة مستقلة وماشي موقع رسمي تابع لنادي FC Barcelona.</p><a class="btn secondary" href="#contact">تواصل معنا</a></div>
     </div>
+  </section>
+
+  <section class="section wrap reveal" id="published">
+    <div class="section-head"><div><div class="kicker">LATEST PUBLICATIONS</div><h2>آخر المقالات المنشورة</h2><p class="sub">الأخبار والمقالات التي تمت الموافقة على نشرها.</p></div></div>
+    <div class="cards" id="publishedArticles"><p class="sub">جاري تحميل المقالات...</p></div>
   </section>
 </main>
-
-  <section class="section wrap" id="published">
-    <div class="section-head"><div><div class="kicker">EDITOR'S PICKS</div><h2>آخر المقالات المنشورة</h2><p class="sub">مقالات عزيز والأخبار اللي تمت الموافقة عليها.</p></div></div>
-    <div class="cards" id="publishedArticles">
-      <p class="sub">مازال ما تنشروش مقالات جديدة. قريباً غادي تلقاو هنا المحتوى ديال برشلونة بالدارجة.</p>
-    </div>
-  </section>
 
 <footer id="contact">
   <div class="wrap">
     <div class="footer-row">
-      <div class="brand"><span class="crest">BD</span><span>برشلونة بالدارجة<small>BARÇA · DARija</small></span></div>
-      <div class="socials"><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="YouTube">YouTube</a><a href="mailto:">البريد الإلكتروني</a></div>
+      <div class="brand"><span class="crest">AZ</span><span>AZ BARÇA<small>PREMIUM FAN PLATFORM</small></span></div>
+      <div class="footer-links"><a href="#latest">الأخبار</a><a href="#transfers">الانتقالات</a><a href="#matches">المباريات</a><a href="#history">تاريخ برشلونة</a></div>
+      <div class="socials"><a href="#" aria-label="TikTok">TikTok</a><a href="#" aria-label="YouTube">YouTube</a><a href="mailto:" aria-label="البريد الإلكتروني">البريد الإلكتروني</a></div>
     </div>
-    <p class="disclaimer">برشلونة بالدارجة منصة جماهيرية مستقلة، ولا تمثل نادي FC Barcelona رسمياً. جميع الحقوق والعلامات الخاصة بالنادي تعود لأصحابها.</p>
-    <p>© <span id="year"></span> برشلونة بالدارجة — محتوى بالدارجة المغربية.</p>
+    <p class="disclaimer">AZ BARÇA منصة جماهيرية مستقلة، ولا تمثل نادي FC Barcelona رسمياً. جميع الحقوق والعلامات الخاصة بالنادي تعود لأصحابها.</p>
+    <p>© <span id="year"></span> AZ BARÇA — YOUR CLUB. YOUR PASSION. YOUR PLATFORM.</p>
   </div>
 </footer>
+
 <script>
-const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('navLinks');
 menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
+// عرض المقالات المنشورة من نفس ملف JSON المستعمل سابقاً.
 async function loadPublishedArticles(){
   const host=document.getElementById('publishedArticles');
   if(!host)return;
@@ -177,20 +167,47 @@ async function loadPublishedArticles(){
     if(!response.ok)throw new Error('articles unavailable');
     const data=await response.json();
     const articles=Array.isArray(data)?data:(data.articles||[]);
-    if(!articles.length)return;
+    if(!articles.length){host.innerHTML='<p class="sub">مازال ما تنشروش مقالات. رجع قريباً لاكتشاف الجديد.</p>';return;}
     host.innerHTML=articles.slice(0,9).map(article=>{
-      const title=String(article.title||'مقال جديد').replace(/[<>&"]/g,'');
-      const summary=String(article.summary||'').replace(/[<>&"]/g,'');
-      const category=String(article.category||'برشلونة').replace(/[<>&"]/g,'');
-      const date=String(article.published_at||'');
+      const title=String(article.title||'مقال جديد');
+      const summary=String(article.summary||'');
+      const category=String(article.category||'برشلونة');
+      const date=String(article.published_at||article.date||'');
       const slug=String(article.slug||'');
-      const href=slug ? './articles/'+encodeURIComponent(slug)+'.html' : (article.source_url||'#');
-      return `<article class="card"><div class="thumb"></div><div class="card-body"><span class="tag">${category}</span><h3>${title}</h3><p>${summary}</p><div class="meta">${date}</div><a class="text-link" href="${href}" target="_blank" rel="noopener">اقرأ المقال ←</a></div></article>`;
+      const source=String(article.source_url||article.url||article.link||'');
+      const href=slug?'./articles/'+encodeURIComponent(slug)+'.html':(source||'#');
+      const card=document.createElement('article');
+      card.className='card';
+      const thumb=document.createElement('div');thumb.className='thumb';
+      const body=document.createElement('div');body.className='card-body';
+      const tag=document.createElement('span');tag.className='tag';tag.textContent=category;
+      const heading=document.createElement('h3');heading.textContent=title;
+      const desc=document.createElement('p');desc.textContent=summary;
+      const meta=document.createElement('div');meta.className='meta';meta.textContent=date;
+      const link=document.createElement('a');link.className='text-link';link.href=href;link.textContent='اقرأ المقال ←';
+      if(source&&!slug){link.target='_blank';link.rel='noopener noreferrer';}
+      body.append(tag,heading,desc,meta,link);card.append(thumb,body);return card.outerHTML;
     }).join('');
-  }catch(e){console.warn('Could not load published articles',e);}
+  }catch(e){host.innerHTML='<p class="sub">تعذر تحميل المقالات حالياً. حاول مرة أخرى لاحقاً.</p>';console.warn('Could not load published articles',e);}
 }
 loadPublishedArticles();
 
+// تصويت تجريبي محلي: لا يرسل بيانات إلى خادم.
+const voteButtons=[...document.querySelectorAll('.vote-option')];
+const voteNote=document.getElementById('voteNote');
+const voteKey='azbarca_fan_vote';
+const savedVote=localStorage.getItem(voteKey);
+if(savedVote){voteButtons.forEach(btn=>{btn.disabled=true;btn.textContent=btn.dataset.player+(btn.dataset.player===savedVote?' ✓':'');});voteNote.textContent='شكراً على المشاركة! صوتك محفوظ على هاد المتصفح.';}
+voteButtons.forEach(btn=>btn.addEventListener('click',()=>{
+  if(localStorage.getItem(voteKey))return;
+  localStorage.setItem(voteKey,btn.dataset.player);
+  voteButtons.forEach(item=>{item.disabled=true;item.textContent=item.dataset.player+(item===btn?' ✓':'');});
+  voteNote.textContent='تم تسجيل اختيارك محلياً. شكراً على المشاركة!';
+}));
+
+// تأثير ظهور الأقسام عند التمرير.
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
 </script>
 </body>
 </html>
