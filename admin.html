@@ -176,6 +176,7 @@ return sort==='new'?db-da:da-db;
 if(activeTab==='published'){
 document.getElementById('newsList').innerHTML=list.length?list.map(n=>{
 const url=n.url||n.link||n.source_url||'';
+const id=n.id||n.news_id||'';
 const date=n.published_at||n.date||'غير محدد';
 
 return `
@@ -188,7 +189,11 @@ return `
 التصنيف: ${safe(n.category||'غير محدد')}
 </div>
 <div class="summary">${safe(n.summary||'لا يوجد ملخص')}</div>
-${url?`<div class="actions"><button class="source" onclick="window.open('${safe(url)}','_blank')">المصدر الأصلي ↗</button></div>`:''}
+<div class="actions">
+<button class="source" onclick="window.open('https://github.com/aziz23abourigue/barcelona-darija/actions/workflows/edit-article.yml','_blank')">✏️ تعديل الخبر</button>
+${url?`<button class="source" onclick="window.open('${safe(url)}','_blank')">المصدر الأصلي ↗</button>`:''}
+</div>
+<div class="meta">ID: ${safe(n.id||n.news_id||'غير متوفر')}</div>
 </article>`;
 }).join(''):'<div class="empty">لا توجد أخبار منشورة مطابقة.</div>';
 
