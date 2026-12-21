@@ -57,6 +57,22 @@ footer{margin-top:35px;border-top:1px solid var(--line);background:#070a12;paddi
 .related-item strong{display:block;font-size:12px;line-height:1.6}.related-item small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
 @media(max-width:600px){.article-view{padding-top:16px}.article-view .article-shell{border-radius:17px}.article-cover{max-height:240px}.related-list{grid-template-columns:1fr}.article-view .article-content{font-size:15px}}
 
+
+/* Premium AZ BARÇA PICKS */
+.picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pick{min-height:250px;padding:0;border-radius:20px;background:#101a2b;border-color:#ffffff20;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.pick:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101a05 8%,#07101ad9 88%);z-index:-1}
+.pick:after{font-size:150px;bottom:-48px;left:10px;color:#ffffff0a;z-index:-1}
+.pick .pick-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.pick:hover .pick-image{transform:scale(1.045)}
+.pick .pick-copy{padding:22px;position:relative}
+.pick .pick-kicker{display:inline-block;color:#f0d18b;font-size:10px;letter-spacing:1.2px;font-weight:900;margin-bottom:10px}
+.pick h3{font-size:clamp(17px,2.3vw,23px);line-height:1.5;margin:0 0 9px;max-width:560px}
+.pick p{font-size:12px;line-height:1.8;color:#c3cede;margin:0 0 13px;max-width:560px}
+.pick .pick-open{display:inline-flex;color:#f2d38e;font-size:11px;font-weight:900;text-decoration:none}
+.pick-empty{padding:24px}
+@media(max-width:650px){.picks{grid-template-columns:1fr}.pick{min-height:225px}}
+
 </style>
 </head>
 <body>
@@ -128,9 +144,8 @@ footer{margin-top:35px;border-top:1px solid var(--line);background:#070a12;paddi
 
   <section class="section wrap reveal" id="picks">
     <div class="section-head"><div><div class="kicker">AZ BARÇA PICKS</div><h2>اختيارات AZ</h2><p class="sub">مساحة للمقالات والتحليلات اللي تستاهل قراءة معمقة.</p></div></div>
-    <div class="picks">
-      <article class="pick"><span class="tag">TACTICAL DEEP DIVE</span><h3>قراءة تكتيكية من زاوية مختلفة</h3><p>تحليل الأفكار والمساحات والأدوار داخل منظومة الفريق.</p></article>
-      <article class="pick"><span class="tag">FAN STORIES</span><h3>صوت الجماهير وقصص البلوغرانا</h3><p>آراء ومقالات جماهيرية تحتفي بالنقاش والاختلاف.</p></article>
+    <div class="picks" id="azPicks">
+      <div class="pick pick-empty"><span class="tag">EDITOR'S SELECTION</span><h3>اختيارات AZ BARÇA</h3><p>المقالات المميزة غادي يبانوا هنا مباشرة من المحتوى المنشور.</p></div>
     </div>
   </section>
 
@@ -288,14 +303,43 @@ function handleArticleRoute(){
   if(article)showArticle(article);else closeArticle();
 }
 window.addEventListener('hashchange',handleArticleRoute);
-async function loadPublishedArticles(){
+async function renderAZPicks(){
+  const host=document.getElementById('azPicks');if(!host)return;
+  host.replaceChildren();
+  const chosen=publishedArticles.slice(0,2);
+  if(!chosen.length){
+    const empty=document.createElement('article');empty.className='pick pick-empty';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent="EDITOR'S SELECTION";
+    const h=document.createElement('h3');h.textContent='اختيارات AZ BARÇA';
+    const p=document.createElement('p');p.textContent='المقالات المميزة غادي يبانوا هنا مباشرة من المحتوى المنشور.';
+    empty.append(tag,h,p);host.appendChild(empty);return;
+  }
+  chosen.forEach((article,index)=>{
+    const key=safeText(article.id||article.news_id||article.slug||publishedArticles.indexOf(article));
+    const card=document.createElement('article');card.className='pick';
+    const imageUrl=safeText(article.image_url||article.image||article.thumbnail||article.cover_image);
+    if(imageUrl){
+      try{const u=new URL(imageUrl,location.href);if(u.protocol==='https:'||u.protocol==='http:'){
+        const img=document.createElement('img');img.className='pick-image';img.src=u.href;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();card.appendChild(img);
+      }}catch(e){}
+    }
+    const copy=document.createElement('div');copy.className='pick-copy';
+    const kicker=document.createElement('span');kicker.className='pick-kicker';kicker.textContent=index===0?'AZ FEATURED':'EDITORIAL SPOTLIGHT';
+    const h=document.createElement('h3');h.textContent=safeText(article.title)||'مقال من AZ BARÇA';
+    const p=document.createElement('p');p.textContent=safeText(article.summary||article.description)||'اكتشف تفاصيل هذا الموضوع في القراءة الكاملة.';
+    const link=document.createElement('a');link.className='pick-open';link.href='#read='+encodeURIComponent(key);link.textContent='اقرأ الاختيار داخل AZ BARÇA ←';
+    copy.append(kicker,h,p,link);card.appendChild(copy);host.appendChild(card);
+  });
+}
+function loadPublishedArticles(){
   const host=document.getElementById('publishedArticles');if(!host)return;
   try{
     const response=await fetch('./data/articles.json',{cache:'no-store'});
     if(!response.ok)throw new Error('articles unavailable');
     const data=await response.json();
     publishedArticles=Array.isArray(data)?data:(data.articles||[]);
-    if(!publishedArticles.length){host.innerHTML='<p class="sub">مازال ما تنشروش مقالات. رجع قريباً لاكتشاف الجديد.</p>';return;}
+    renderAZPicks();
+    if(!publishedArticles.length){renderAZPicks();host.innerHTML='<p class="sub">مازال ما تنشروش مقالات. رجع قريباً لاكتشاف الجديد.</p>';return;}
     host.replaceChildren();
     publishedArticles.slice(0,9).forEach((article,index)=>{
       const key=safeText(article.id||article.news_id||article.slug||index);
