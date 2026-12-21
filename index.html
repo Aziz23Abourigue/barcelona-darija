@@ -331,7 +331,7 @@ async function renderAZPicks(){
     copy.append(kicker,h,p,link);card.appendChild(copy);host.appendChild(card);
   });
 }
-function loadPublishedArticles(){
+async function loadPublishedArticles(){
   const host=document.getElementById('publishedArticles');if(!host)return;
   try{
     const response=await fetch('./data/articles.json',{cache:'no-store'});
