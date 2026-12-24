@@ -16,15 +16,8 @@ header{position:sticky;top:0;z-index:50;background:#080b16ed;backdrop-filter:blu
 .ticker{border:1px solid var(--line);background:#0e1525;border-radius:13px;display:flex;align-items:center;overflow:hidden;margin:0 auto 36px}.ticker strong{background:var(--red);padding:10px 16px;font-size:11px;letter-spacing:1px;white-space:nowrap}.ticker span{padding:9px 15px;color:#d7deeb;font-size:12px}
 .section{padding:22px 0 38px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}.kicker{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:1.6px}h2{font-size:clamp(23px,3vw,33px);margin:3px 0 0;line-height:1.3}.sub{color:var(--muted);font-size:12px;margin:5px 0 0}.text-link{color:var(--gold);font-size:12px;font-weight:900;white-space:nowrap}
 .featured-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.feature{min-height:330px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(0deg,#060913 0%,#060913a8 48%,#06091312 100%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=80') center/cover;display:flex;align-items:end;padding:24px;transition:transform .3s,border-color .3s}.feature:hover{transform:translateY(-4px);border-color:#7185a5}.feature.secondary-feature{background:linear-gradient(0deg,#060913 0%,#060913b8 52%,#06091318 100%),url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=900&q=80') center/cover}.feature-content{position:relative;z-index:1}.tag{display:inline-block;background:#ffffff18;border:1px solid #ffffff35;color:#f6d99d;padding:4px 9px;border-radius:6px;font-size:10px;font-weight:900}.feature h3{font-size:clamp(20px,3vw,29px);line-height:1.35;margin:11px 0 7px}.feature p{color:#c0cad9;font-size:12px;margin:0;max-width:550px}.meta{color:#91a0b8;font-size:10px;margin-top:12px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#121c30,#0d1423);transition:.25s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#536b91;box-shadow:0 14px 35px #0003}.thumb{height:158px;position:relative;overflow:hidden;background:#101a2b center 42%/cover no-repeat}
-.thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101a08 20%,#07101a9c 100%)}
-.thumb:after{display:none}
-.thumb.tactics{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Barca_team.jpg")}
-.thumb.transfer{background-image:url("https://www.fcbarcelona.com/photo-resources/2022/04/23/b5bf3093-6a1d-4e47-b4dd-54152d6bdbab/2022-04-23-ENTRENO-12.JPG?height=1200&width=1800")}
-.thumb.history{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Camp_Nou_-_Home_Ground_of_FC_Barcelona.jpg")}
-.thumb.match{background-image:url("https://commons.wikimedia.org/wiki/Special:FilePath/Stadium_of_Football_Club_FC_Barcelona_-_Camp_Nou.jpg")}
-.card-body{padding:16px}.card h3{font-size:16px;line-height:1.5;margin:9px 0 7px}.card p{color:var(--muted);font-size:11px;margin:0}.card .meta{margin-top:11px}
-.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121d32,#0d1423);padding:20px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-title h3{font-size:17px;margin:0}.match-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}.match-row:last-child{border-bottom:0}.team{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13px}.team-badge{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:10px}.match-center{text-align:center;color:var(--gold);font-size:12px;font-weight:900}.match-center small{display:block;color:var(--muted);font-size:10px;font-weight:600}.vote-options{display:grid;gap:9px}.vote-option{width:100%;text-align:right;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:var(--text);padding:10px 12px;cursor:pointer;transition:.2s}.vote-option:hover{border-color:var(--gold);background:#ffffff12}.vote-option:disabled{cursor:default;opacity:.8}.vote-result{height:5px;background:#ffffff12;border-radius:9px;margin-top:7px;overflow:hidden}.vote-result span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));width:0}.vote-note{font-size:10px;color:var(--muted);margin-top:11px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#121c30,#0d1423);transition:.25s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#536b91;box-shadow:0 14px 35px #0003}.thumb{height:158px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3970,#8e123c)}.thumb:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#ffffff30,transparent 28%),linear-gradient(130deg,transparent 30%,#ffffff12 31% 32%,transparent 33%),repeating-linear-gradient(90deg,transparent 0 40px,#ffffff0a 41px 42px)}.thumb:after{position:absolute;inset:auto 14px 8px auto;font-size:48px;font-weight:1000;color:#ffffff24;direction:ltr}.thumb.tactics{background:linear-gradient(135deg,#075b50,#12243b)}.thumb.tactics:after{content:"4-3-3"}.thumb.transfer{background:linear-gradient(135deg,#5b1739,#17223e)}.thumb.transfer:after{content:"↔"}.thumb.history{background:linear-gradient(135deg,#6b4a19,#1d2434)}.thumb.history:after{content:"1899"}.thumb.match{background:linear-gradient(135deg,#123c73,#18223a)}.thumb.match:after{content:"90′"}.card-body{padding:16px}.card h3{font-size:16px;line-height:1.5;margin:9px 0 7px}.card p{color:var(--muted);font-size:11px;margin:0}.card .meta{margin-top:11px}
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#121d32,#0d1423);padding:20px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel-title h3{font-size:17px;margin:0}.match-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}.match-row:last-child{border-bottom:0}.team{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13px}.team-badge{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#ffffff12;font-size:10px}.match-center{text-align:center;color:var(--gold);font-size:12px;font-weight:900}.match-center small{display:block;color:var(--muted);font-size:10px;font-weight:600}.vote-options{display:grid;gap:9px}.vote-option{width:100%;text-align:right;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:var(--text);padding:10px 12px;cursor:pointer;transition:.2s}.vote-option:hover{border-color:var(--gold);background:#ffffff12}.vote-option:disabled{cursor:default;opacity:.8}.vote-option.selected{border-color:var(--gold);background:#ffffff18;opacity:1}.vote-option span{float:left;color:var(--muted);font-size:11px}.vote-result{height:5px;background:#ffffff12;border-radius:9px;margin-top:7px;overflow:hidden}.vote-result span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red));width:0}.vote-note{font-size:10px;color:var(--muted);margin-top:11px}
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.category{padding:18px;border:1px solid var(--line);border-radius:15px;background:#101729;min-height:130px;transition:.25s}.category:hover{background:#17243b;border-color:#52688d;transform:translateY(-3px)}.cat-icon{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--red));font-size:17px;margin-bottom:10px}.category b{display:block;font-size:14px}.category small{color:var(--muted);font-size:10px}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pick{border:1px solid var(--line);border-radius:17px;padding:20px;background:linear-gradient(120deg,#172b48,#101729);position:relative;overflow:hidden}.pick:after{content:"AZ";position:absolute;left:8px;bottom:-42px;font-size:110px;font-weight:1000;color:#ffffff08;direction:ltr}.pick>*{position:relative;z-index:1}.pick h3{margin:9px 0 5px;font-size:18px}.pick p{margin:0;color:var(--muted);font-size:12px}
 .about{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;padding:27px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#101729,#101729cc)}.about-mark{min-height:180px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle,#244c78,#11182a 65%);font-size:clamp(45px,8vw,80px);font-weight:1000;letter-spacing:-5px;direction:ltr;text-shadow:0 8px 35px #000}.about p{color:#b7c2d4;font-size:13px}
@@ -157,15 +150,15 @@ footer{margin-top:35px;border-top:1px solid var(--line);background:#070a12;paddi
   </section>
 
   <section class="section wrap reveal" id="community">
-    <div class="section-head"><div><div class="kicker">CULER COMMUNITY</div><h2>صوت الجماهير</h2><p class="sub">تفاعل تجريبي بسيط. التصويت محلي على جهازك، وليس استطلاعاً عاماً.</p></div></div>
+    <div class="section-head"><div><div class="kicker">CULER COMMUNITY</div><h2>رجل المباراة</h2><p class="sub">اختار اللاعب اللي قدم أفضل أداء فالمباراة.</p></div></div>
     <div class="panel">
-      <div class="panel-title"><h3>شكون كان نجم المباراة؟</h3><span class="tag">FAN POLL</span></div>
+      <div class="panel-title"><h3>شكون يستحق جائزة رجل المباراة؟</h3><span class="tag">MAN OF THE MATCH</span></div>
       <div class="vote-options" id="voteOptions">
-        <button class="vote-option" data-player="Pedri">Pedri</button>
-        <button class="vote-option" data-player="Lamine Yamal">Lamine Yamal</button>
-        <button class="vote-option" data-player="Raphinha">Raphinha</button>
+        <button class="vote-option" type="button" data-player="Pedri">Pedri <span>صانع اللعب</span></button>
+        <button class="vote-option" type="button" data-player="Lamine Yamal">Lamine Yamal <span>الجناح</span></button>
+        <button class="vote-option" type="button" data-player="Raphinha">Raphinha <span>المهاجم</span></button>
       </div>
-      <p class="vote-note" id="voteNote" aria-live="polite">اختار لاعبك المفضل. تقدر تصوت مرة واحدة من هاد المتصفح.</p>
+      <p class="vote-note" id="voteNote" aria-live="polite">تصويت تجريبي: اختيارك كيتحفظ غير فهاد المتصفح. النتائج ما كتمثلش مجموع أصوات الجماهير.</p>
     </div>
   </section>
 
@@ -338,7 +331,7 @@ async function renderAZPicks(){
     copy.append(kicker,h,p,link);card.appendChild(copy);host.appendChild(card);
   });
 }
-async function loadPublishedArticles(){
+function loadPublishedArticles(){
   const host=document.getElementById('publishedArticles');if(!host)return;
   try{
     const response=await fetch('./data/articles.json',{cache:'no-store'});
@@ -365,17 +358,21 @@ async function loadPublishedArticles(){
 }
 loadPublishedArticles();
 
-// تصويت تجريبي محلي: لا يرسل بيانات إلى خادم.
+// تصويت رجل المباراة - نسخة تجريبية محلية على نفس المتصفح.
 const voteButtons=[...document.querySelectorAll('.vote-option')];
 const voteNote=document.getElementById('voteNote');
-const voteKey='azbarca_fan_vote';
+const voteKey='azbarca_motm_vote_v1';
 const savedVote=localStorage.getItem(voteKey);
-if(savedVote){voteButtons.forEach(btn=>{btn.disabled=true;btn.textContent=btn.dataset.player+(btn.dataset.player===savedVote?' ✓':'');});voteNote.textContent='شكراً على المشاركة! صوتك محفوظ على هاد المتصفح.';}
+if(savedVote){
+  voteButtons.forEach(btn=>{btn.disabled=true;if(btn.dataset.player===savedVote){btn.classList.add('selected');btn.textContent+=' ✓';}});
+  voteNote.textContent='تم تسجيل اختيارك: '+savedVote+'. شكراً على المشاركة!';
+}
 voteButtons.forEach(btn=>btn.addEventListener('click',()=>{
   if(localStorage.getItem(voteKey))return;
-  localStorage.setItem(voteKey,btn.dataset.player);
-  voteButtons.forEach(item=>{item.disabled=true;item.textContent=item.dataset.player+(item===btn?' ✓':'');});
-  voteNote.textContent='تم تسجيل اختيارك محلياً. شكراً على المشاركة!';
+  const player=btn.dataset.player;
+  localStorage.setItem(voteKey,player);
+  voteButtons.forEach(item=>{item.disabled=true;if(item===btn){item.classList.add('selected');item.textContent+=' ✓';}});
+  voteNote.textContent='صوتك اختار '+player+'. شكراً على المشاركة! التصويت حالياً تجريبي ومحلي.';
 }));
 
 // تأثير ظهور الأقسام عند التمرير.
