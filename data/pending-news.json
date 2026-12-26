@@ -1,5 +1,15 @@
 [
   {
+    "id": "0e2119e96fe16d0ece",
+    "title": "Transfer rumors, news: Liverpool make move for Barcelona's Balde",
+    "source": "ESPN Soccer",
+    "url": "https://www.espn.com/soccer/story/_/id/50882927/transfer-rumors-news-liverpool-barcelona-alejandro-balde",
+    "published_at": "2026-12-26T09:11:13+00:00",
+    "summary_original": "Liverpool are looking to Barcelona again in an effort to boost their back line. Transfer Talk has the latest.",
+    "status": "pending",
+    "fetched_at": "2026-12-26T13:06:41.011964+00:00"
+  },
+  {
     "id": "3d7c5733645e287472",
     "title": "Soccer's hottest teams at end of 2026: Can anyone stop Real Madrid or Barcelona?",
     "source": "ESPN Soccer",
@@ -158,15 +168,5 @@
     "summary_original": "FC Barcelona 3-0 Real Sociedad: Winning end to 2026 &nbsp;&nbsp; FC Barcelona",
     "status": "pending",
     "fetched_at": "2026-12-21T15:06:51.866214+00:00"
-  },
-  {
-    "id": "e1dc80741aa9452eaf",
-    "title": "Two new faces in squad to face Real Sociedad - FC Barcelona",
-    "source": "Google News — FC Barcelona official site",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWHV6X1VFbk1RelJ4aTFuRHpjZUZ4Szl6elpJQ3FMOUUwYnJVdjRMOUVHRXBIMEkyV2ZDRWVLYVRtLUJZZGZTZExBRTliTlNiczBvYTZxeU9ReW91XzNPYmYwbkowNVNzdzVTdjFoMFMtVDhOR0VMeE9iaGtkQi1ESzFicFpUenVkS0VFWTZRQ0ZLQQ?oc=5",
-    "published_at": "2026-12-19T12:55:22+00:00",
-    "summary_original": "Two new faces in squad to face Real Sociedad &nbsp;&nbsp; FC Barcelona",
-    "status": "pending",
-    "fetched_at": "2026-12-20T19:59:03.298012+00:00"
   }
 ]
